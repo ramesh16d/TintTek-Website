@@ -127,6 +127,71 @@ export const BlogFigure = ({ src, alt, caption, width, height }) => (
   </Box>
 );
 
+// -- Helper: Side-by-side comparison table --
+// columns: header labels after the first column; rows: [{ label, values: [...] }]
+export const ComparisonTable = ({ caption, columns, rows }) => (
+  <Box
+    component="figure"
+    sx={{
+      my: 5,
+      mx: 0,
+      overflowX: "auto",
+      borderRadius: 3,
+      border: "1px solid rgba(255,255,255,0.1)",
+      background: "rgba(255,255,255,0.02)",
+    }}
+  >
+    <Box
+      component="table"
+      sx={{
+        width: "100%",
+        minWidth: { xs: 0, md: columns.length > 2 ? 560 : 440 },
+        borderCollapse: "collapse",
+        fontSize: { xs: "0.85rem", md: "0.97rem" },
+        lineHeight: 1.5,
+        "& th, & td": {
+          textAlign: "left",
+          verticalAlign: "top",
+          px: { xs: 1.25, md: 2.5 },
+          py: 1.75,
+          borderBottom: "1px solid rgba(255,255,255,0.07)",
+        },
+        "& tbody tr:last-of-type th, & tbody tr:last-of-type td": { borderBottom: "none" },
+        "& thead th": {
+          color: "#fff",
+          fontWeight: 700,
+          fontSize: "0.72rem",
+          letterSpacing: "0.12em",
+          textTransform: "uppercase",
+          background: "rgba(39,148,210,0.08)",
+          borderBottom: "1px solid rgba(39,148,210,0.25)",
+        },
+        "& tbody th": { color: "#fff", fontWeight: 600, width: columns.length > 2 ? "28%" : "34%" },
+        "& tbody td": { color: "rgba(255,255,255,0.68)" },
+      }}
+    >
+      <thead>
+        <tr>
+          <th scope="col">{caption || ""}</th>
+          {columns.map((c) => (
+            <th scope="col" key={c}>{c}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.label}>
+            <th scope="row">{r.label}</th>
+            {r.values.map((v, i) => (
+              <td key={i}>{v}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </Box>
+  </Box>
+);
+
 export const blogPosts = [
   {
     id: 1,
@@ -1261,23 +1326,16 @@ export const blogPosts = [
           <SvcLink to="/services/vehicle-paint-correction">paint correction</SvcLink>{" "}
           before applying either.
         </Typography>
-        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
-          <li>
-            <strong>Stops rock chips:</strong> PPF ✅ | Ceramic ❌
-          </li>
-          <li>
-            <strong>Scratch resistance:</strong> PPF ✅ | Ceramic ❌
-          </li>
-          <li>
-            <strong>Self-healing:</strong> PPF ✅ | Ceramic ❌
-          </li>
-          <li>
-            <strong>UV protection:</strong> PPF ✅ | Ceramic ✅
-          </li>
-          <li>
-            <strong>Easier cleaning:</strong> PPF ✅ | Ceramic ✅
-          </li>
-        </Box>
+        <ComparisonTable
+          columns={["PPF", "Ceramic Coating"]}
+          rows={[
+            { label: "Rock chips", values: ["Absorbs the impact", "No real protection"] },
+            { label: "Scratches", values: ["Resists everyday scratches", "Light marring only"] },
+            { label: "Self-healing", values: ["Light marks fade with heat", "No"] },
+            { label: "UV protection", values: ["Yes", "Yes"] },
+            { label: "Easier cleaning", values: ["Yes", "Yes, very slick"] },
+          ]}
+        />
 
         <Typography variant="h5" id="is-ppf-worth-it" className="blog-section-title">
           Is Paint Protection Film Worth It in Dallas?
@@ -1505,17 +1563,14 @@ export const blogPosts = [
           adaptive lighting — and that&apos;s before installation. Restoration plus protection
           film typically costs a fraction of that, with results that look just as good.
         </Typography>
-        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
-          <li>
-            <strong>Cost:</strong> Restoration ✅ | Replacement ❌
-          </li>
-          <li>
-            <strong>Same-day turnaround:</strong> Restoration ✅ | Replacement ❌ (often back-ordered)
-          </li>
-          <li>
-            <strong>Prevents recurrence:</strong> Restoration + film ✅ | Replacement alone ❌
-          </li>
-        </Box>
+        <ComparisonTable
+          columns={["Restoration + Film", "Replacement"]}
+          rows={[
+            { label: "Cost", values: ["A fraction of a new assembly", "$300 to $1,200+ per side"] },
+            { label: "Turnaround", values: ["Same day", "Often waiting on back-ordered parts"] },
+            { label: "Yellowing again", values: ["Film protects the lens", "New lens starts aging right away"] },
+          ]}
+        />
         <Typography className="blog-paragraph">
           Replacement only makes sense if the housing itself is cracked or the internal
           reflector has failed. For oxidation and clouding — the vast majority of cases we
@@ -2403,23 +2458,16 @@ export const blogPosts = [
           problems. Understanding the difference saves money and avoids gaps in your
           protection:
         </Typography>
-        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
-          <li>
-            <strong>Stops rock chips &amp; deep scratches:</strong> PPF ✅ | Ceramic ❌
-          </li>
-          <li>
-            <strong>UV protection &amp; paint preservation:</strong> PPF ✅ | Ceramic ✅
-          </li>
-          <li>
-            <strong>Hydrophobic / self-cleaning surface:</strong> Ceramic ✅ | PPF ✅ (with coating on top)
-          </li>
-          <li>
-            <strong>Adds wet-look gloss &amp; depth:</strong> Ceramic ✅ | PPF ❌
-          </li>
-          <li>
-            <strong>Self-healing from light impacts:</strong> PPF ✅ | Ceramic ❌
-          </li>
-        </Box>
+        <ComparisonTable
+          columns={["PPF", "Ceramic Coating"]}
+          rows={[
+            { label: "Rock chips & deep scratches", values: ["Absorbs the impact", "No real protection"] },
+            { label: "UV & paint preservation", values: ["Yes", "Yes"] },
+            { label: "Water beading", values: ["Best with a coating on top", "Yes, strongly hydrophobic"] },
+            { label: "Wet-look gloss", values: ["Clear, keeps factory finish", "Adds noticeable depth"] },
+            { label: "Self-healing", values: ["Light marks fade with heat", "No"] },
+          ]}
+        />
         <Typography className="blog-paragraph">
           The ideal setup for Frisco drivers — especially on the{" "}
           <strong>Dallas North Tollway</strong> and{" "}
@@ -2580,7 +2628,7 @@ export const blogPosts = [
     title: "Ceramic Coating in Garland, TX: Is Gtechniq Worth It?",
     summary:
       "Garland's brutal Texas sun destroys wax in weeks. Discover why Gtechniq ceramic coating—professionally installed by Tint Tek Plus—protects your paint for years, boosts gloss, and is one of the smartest investments a Garland driver can make.",
-    image: "/ceramic/application.webp",
+    image: "/gallery/thumbs/Tint Tek-85.webp",
     date: "August 31, 2026",
     dateIso: "2026-08-31",
     readTime: "6 min read",
@@ -2767,26 +2815,17 @@ export const blogPosts = [
           understanding which one you need (or whether you need more than one) makes all
           the difference.
         </Typography>
-        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
-          <li>
-            <strong>UV protection:</strong> Wax ❌ | Ceramic ✅ | PPF ✅
-          </li>
-          <li>
-            <strong>Hydrophobic / self-cleaning:</strong> Wax ❌ | Ceramic ✅ | PPF ✅
-          </li>
-          <li>
-            <strong>Stops rock chips & scratches:</strong> Wax ❌ | Ceramic ❌ | PPF ✅
-          </li>
-          <li>
-            <strong>Long-term durability:</strong> Wax (weeks) | Ceramic (years) | PPF (7–10 yrs)
-          </li>
-          <li>
-            <strong>Enhanced gloss & depth:</strong> Wax ✅ | Ceramic ✅✅ | PPF ✅
-          </li>
-          <li>
-            <strong>Chemical resistance:</strong> Wax ❌ | Ceramic ✅ | PPF ✅
-          </li>
-        </Box>
+        <ComparisonTable
+          columns={["Wax", "Ceramic Coating", "PPF"]}
+          rows={[
+            { label: "UV protection", values: ["Minimal", "Yes", "Yes"] },
+            { label: "Water beading", values: ["Briefly", "Yes", "Yes"] },
+            { label: "Rock chips & scratches", values: ["No", "No", "Yes"] },
+            { label: "How long it lasts", values: ["A few weeks", "Several years", "7–10 years"] },
+            { label: "Gloss & depth", values: ["Good", "Best", "Good"] },
+            { label: "Chemical resistance", values: ["Low", "High", "High"] },
+          ]}
+        />
         <Typography className="blog-paragraph">
           <SvcLink to="/services/ceramic-coating">Ceramic coating</SvcLink> is the clear
           step up from wax for Garland drivers who want lasting protection without
@@ -3083,7 +3122,7 @@ export const blogPosts = [
         <Typography className="blog-paragraph">
           Our most popular Model 3 setup in Richardson is{" "}
           <strong>35% on the front doors, 20% on the rear doors and rear glass,
-          and IRX on the roof</strong>. It keeps the car legal, gives the back
+            and IRX on the roof</strong>. It keeps the car legal, gives the back
           seat real privacy, and puts the strongest film where the sun hits
           hardest. If you want to compare the exact shades and current package
           pricing side by side, the{" "}
