@@ -43,6 +43,7 @@ const ROUTES = [
   '/blog/headlight-tinting-protection-plano-tx',
   '/blog/ceramic-coating-dallas-tx-gtechniq',
   '/blog/ceramic-coating-frisco-tx',
+  '/blog/paint-correction-plano-tx',
   '/privacy-policy',
   // City landing pages
   '/locations/plano',
