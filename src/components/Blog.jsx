@@ -495,7 +495,7 @@ const Blog = () => {
                     <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
                       <AccessTimeIcon sx={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.6)" }} />
                       <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.6)" }}>
-                        {featuredPost.estimate} Read
+                        {featuredPost.readTime}
                       </Typography>
                     </Box>
                   </Box>
@@ -644,7 +644,7 @@ const Blog = () => {
                             sx={{ color: "rgba(255,255,255,0.6)", display: "flex", alignItems: "center", gap: 0.5 }}
                           >
                             <AccessTimeIcon sx={{ fontSize: "0.9rem" }} />
-                            {post.estimate}
+                            {post.readTime}
                           </Typography>
 
                           <Typography variant="caption" sx={{ color: "rgba(255,255,255,0.6)" }}>
