@@ -1,5 +1,10 @@
 // src/data/brandData.js
-// Unique content for each premium brand landing page
+// Unique content for each premium brand landing page.
+//
+// Copy follows the Tint Tek Plus brand-page review: personal tone, no blanket
+// manufacturer claims. Avoid re-adding fixed film percentages, "transferable"
+// warranty language, blanket NFRC/ADAS claims, or products the shop doesn't
+// actually install (IRX, DYNOclear, Crystal Serum Ultra, C5 as a glass coat).
 
 export const brands = {
   llumar: {
@@ -7,88 +12,109 @@ export const brands = {
     name: "LLumar",
     fullName: "LLumar Window Films",
     type: "Window Film",
-    metaTitle: "LLumar Window Tint Dealer in Dallas, TX | Tint Tek Plus",
+    metaTitle: "LLumar & FormulaOne Window Tint Dallas | Tint Tek Plus",
     metaDescription:
-      "Certified LLumar window tint dealer in Dallas–Fort Worth. CTX, IRX & AIR 80 nano-ceramic film for cars, Teslas and homes. NFRC tested, lifetime warranty.",
+      "FormulaOne Select Dealer in Garland, TX. LLumar CTX, FormulaOne Pinnacle and Stratos ceramic tint for cars, Teslas and homes across DFW. Free quote.",
     keywords:
-      "llumar dealer dallas tx, llumar window tint dallas, llumar certified installer garland, llumar ctx dallas, llumar irx dallas, llumar window film dfw, llumar tint near me",
-    h1: "LLumar Window Tint in Dallas, TX",
+      "llumar window tint dallas, formulaone select dealer dallas, formulaone pinnacle dallas, formulaone stratos dallas, llumar ctx dallas, llumar ceramic tint garland tx, llumar dealer dfw",
+    h1: "Premium LLumar Ceramic Window Tint in Dallas–Fort Worth",
     heroSubtitle:
-      "Tint Tek Plus is an authorized LLumar Certified Installer serving all of Dallas-Fort Worth with the industry's most rigorously tested nano-ceramic window films.",
-    intro:
-      "LLumar is one of the world's most trusted window film brands, engineered by Eastman Chemical Company and independently verified by the National Fenestration Rating Council (NFRC). Unlike brands that publish self-reported performance numbers, LLumar's heat rejection and UV blockage claims are backed by third-party certified data — which is why we chose LLumar as our exclusive automotive and residential window film brand.",
+      "At Tint Tek Plus, we believe window tint should do more than just make your vehicle look good. It should make your daily drive more comfortable, protect your interior, and help reduce the Texas heat.",
     whyThisBrand: [
       {
-        title: "Third-Party NFRC Verified Performance",
-        body: "Every LLumar film is tested and certified by the independent National Fenestration Rating Council. When we tell you a film blocks 88% of infrared heat, that number is independently verified — not self-reported marketing data.",
+        title: "A Brand We Trust",
+        body: "LLumar is manufactured by Eastman, a global leader in specialty materials. Their films are engineered for consistent performance, durability, and optical clarity. We want our customers to feel confident that the film we install today will continue performing for years to come.",
       },
       {
-        title: "Made by Eastman Chemical Company",
-        body: "LLumar is manufactured by Eastman, one of the world's largest specialty materials companies. This industrial heritage means consistent product quality, rigorous QC, and the financial backing to honor lifetime warranties.",
+        title: "Heat Rejection You Can Actually Feel",
+        body: "Texas summers are no joke. Our ceramic films are designed to reduce the infrared heat you feel coming through your windows, helping make your vehicle more comfortable. We even have a heat demonstration at our shop so customers can feel the difference between film options before making a decision.",
       },
       {
-        title: "Nationwide, Transferable Lifetime Warranty",
-        body: "LLumar films come with a lifetime warranty against bubbling, peeling, fading, and delamination. The warranty is transferable if you sell the vehicle — a real value-add for DFW resale markets.",
+        title: "Nationwide Lifetime Warranty",
+        body: "Our eligible LLumar automotive films come with a manufacturer's limited lifetime warranty covering defects such as bubbling, peeling, and discoloration. We also provide warranty documentation so you have the information needed if a covered issue ever comes up.",
       },
       {
-        title: "Non-Metallic Ceramic Technology",
-        body: "LLumar's nano-ceramic films contain no metallic particles. This means zero interference with GPS, 5G, Bluetooth, toll transponders, radar, and camera-based ADAS systems — critical for modern vehicles and Teslas.",
+        title: "Ceramic Technology Without Metallic Interference",
+        body: "Our ceramic films use non-metallic technology designed to deliver heat rejection without interfering with everyday electronic signals, including GPS, mobile connectivity, and keyless-entry systems.",
+      },
+      {
+        title: "Professional Installation Matters",
+        body: "A great film is only half the equation. Proper installation is just as important. Our team takes pride in clean edges, careful glass preparation, and a professional finish. We don't rush vehicles through the shop just to fit in another appointment.",
       },
     ],
     products: [
       {
-        name: "LLumar CTX Nano-Ceramic",
-        description: "The flagship ceramic film. Blocks 60% total solar energy, 99% UV, and 88% infrared. The most popular choice for DFW drivers who want serious heat reduction.",
-        bestFor: "Daily drivers, family vehicles, Teslas",
+        name: "LLumar CTX Ceramic",
+        description:
+          "A great balance of comfort, heat rejection, and value. One of our most popular options for customers upgrading from traditional tint.",
+        bestFor: "Daily drivers, trucks, SUVs, and family vehicles",
       },
       {
-        name: "LLumar IRX Nano-Ceramic",
-        description: "Maximum infrared rejection — up to 88% in a thinner, optically clearer construction. Excellent for panoramic glass roofs where solar load is highest.",
-        bestFor: "Tesla Model Y/S/X roofs, panoramic sunroofs",
+        name: "FormulaOne Pinnacle",
+        description:
+          "Our premium ceramic option for customers looking for stronger infrared heat rejection, excellent clarity, and a higher level of driving comfort.",
+        bestFor: "Customers prioritizing heat rejection and premium performance",
+      },
+      {
+        name: "FormulaOne Stratos",
+        description:
+          "Our highest-performing ceramic film option, engineered for exceptional infrared heat rejection. A popular upgrade for customers who want the best heat rejection we offer.",
+        bestFor: "Luxury vehicles, Teslas, and maximum heat rejection",
       },
       {
         name: "LLumar AIR 80",
-        description: "Nearly clear ceramic film (80% VLT) that provides UV and heat protection with virtually no change in appearance. Perfect for front windshield visors.",
-        bestFor: "Windshield strips, nearly invisible protection",
+        description:
+          "A nearly clear ceramic film designed for customers who want added UV and heat protection without a noticeably darker appearance.",
+        bestFor: "Windshield applications where permitted and lighter glass protection",
       },
       {
-        name: "LLumar FormulaOne Stratos",
-        description: "Ultra-clear, premium-tier ceramic film with exceptional optical clarity. Popular with luxury and exotic vehicle owners who want invisible performance.",
-        bestFor: "Luxury vehicles, exotic cars, very light VLT options",
-      },
-      {
-        name: "LLumar Vista (Residential)",
-        description: "The residential and commercial line of LLumar films. Blocks up to 79% of solar heat and 99% of UV rays. Available in multiple shades and reflectivity levels.",
-        bestFor: "Homes, offices, storefronts, commercial buildings",
+        name: "LLumar Architectural Window Films",
+        description:
+          "Designed for homes and commercial buildings to reduce heat, glare, and UV exposure while maintaining natural light.",
+        bestFor: "Homes, offices, storefronts, and commercial properties",
       },
     ],
     faqs: [
       {
-        question: "Is Tint Tek Plus an authorized LLumar dealer in Dallas?",
+        question: "Is Tint Tek Plus an authorized LLumar dealer?",
         answer:
-          "Yes — Tint Tek Plus is an LLumar Certified Installer, one of a select group of authorized dealers in the Dallas-Fort Worth metroplex. Certification requires training, installation quality standards, and ongoing compliance.",
+          "Yes! Tint Tek Plus is a FormulaOne Select Dealer located in Garland, Texas. We proudly serve customers throughout Dallas, Plano, Richardson, Murphy, Wylie, Rockwall, and surrounding DFW communities.",
       },
       {
-        question: "What LLumar films do you carry?",
+        question: "What's the difference between CTX, Pinnacle, and Stratos?",
         answer:
-          "We carry the full LLumar automotive and residential lineup including CTX, IRX, AIR 80, FormulaOne Stratos, and Vista residential films. We can recommend the right series based on your vehicle, goals, and budget.",
+          "The biggest difference is heat rejection performance. CTX is a great ceramic option, Pinnacle offers an upgrade in infrared heat rejection, and Stratos is our highest-performing option. We'll show you the differences and help you choose based on your budget and priorities.",
       },
       {
-        question: "How does LLumar compare to XPEL window tint?",
+        question: "Does darker tint reject more heat?",
         answer:
-          "Both are high-quality brands. LLumar's key advantage is NFRC third-party verification of its performance claims — XPEL's XR Plus is not NFRC certified. LLumar also has a broader product range and a longer track record as part of the Eastman Chemical family.",
+          "Not necessarily. This is one of the biggest misconceptions about window tint. Ceramic film technology allows lighter shades to reject significant amounts of heat. Darkness is primarily a preference for appearance, glare reduction, and privacy.",
       },
       {
-        question: "Does LLumar tint have a warranty?",
+        question: "How long does installation take?",
         answer:
-          "Yes — LLumar offers a nationwide, transferable lifetime warranty against bubbling, fading, peeling, and color change when installed by a certified dealer like Tint Tek Plus.",
+          "Most standard automotive tint installations take approximately 2–3 hours. Windshields and panoramic roofs can require additional time depending on the vehicle.",
       },
       {
-        question: "How much does LLumar window tinting cost in Dallas?",
+        question: "Does LLumar window tint have a lifetime warranty?",
         answer:
-          "LLumar ceramic tinting starts around $200–$350 for most sedans and runs higher for larger vehicles or premium film series. Contact us at (972) 362-8468 for a precise quote.",
+          "Yes. Eligible automotive films include a nationwide manufacturer's limited lifetime warranty against covered film defects, including bubbling, peeling, and discoloration. Warranty terms vary by product.",
+      },
+      {
+        question: "How much does LLumar ceramic tint cost?",
+        answer:
+          "Our CTX ceramic film starts at $119 for two front windows. Full-vehicle pricing depends on the vehicle size, glass configuration, and film series. Contact us for a personalized quote.",
+      },
+      {
+        question: "Can I roll my windows down immediately after tinting?",
+        answer:
+          "We recommend keeping your windows rolled up for approximately 3–4 days to allow the film to properly dry and settle. Temporary moisture or haze during curing is normal.",
       },
     ],
+    cta: {
+      headline: "Experience the Difference with LLumar",
+      body: "Call (972) 362-8468 or request your free quote. We'll walk you through CTX, Pinnacle, and Stratos, let you feel the difference in our heat demonstration, and help you choose the right film for your vehicle and budget.",
+    },
   },
 
   stek: {
@@ -96,83 +122,106 @@ export const brands = {
     name: "STEK",
     fullName: "STEK Paint Protection Film",
     type: "Paint Protection Film",
-    metaTitle: "STEK PPF Installer Dallas, TX | DynoShield | Tint Tek Plus",
+    metaTitle: "STEK PPF Installer Dallas, TX | DYNOshield | Tint Tek Plus",
     metaDescription:
-      "Authorized STEK PPF installer in Dallas–Fort Worth. Self-healing DynoShield and DynoMatte paint protection film with a 10-year warranty. Get a free quote.",
+      "Authorized STEK installer in Garland, TX. Self-healing DYNOshield PPF with a 10-year warranty, wrapped edges and a free two-week quality check.",
     keywords:
-      "stek ppf dallas tx, stek dynoshield dallas, stek ppf installer dfw, stek paint protection film dallas, stek ppf garland tx, stek installer near me, stek dynomatte dallas",
-    h1: "STEK Paint Protection Film in Dallas, TX",
+      "stek ppf dallas tx, stek dynoshield dallas, stek ppf installer dfw, stek paint protection film dallas, stek ppf garland tx, stek dynomatte dallas, full front ppf dallas",
+    h1: "Protect Your Investment with STEK Paint Protection Film",
     heroSubtitle:
-      "Tint Tek Plus is an authorized STEK PPF installer serving all of DFW with DynoShield self-healing paint protection film — the most advanced PPF on the market.",
-    intro:
-      "STEK has become one of the most trusted names in paint protection film, particularly among performance and luxury vehicle owners who refuse to compromise. STEK DynoShield's self-healing technology, deep optical clarity, and hydrophobic properties set a new standard for what PPF can do. Tint Tek Plus is one of the DFW metroplex's authorized STEK installation facilities.",
+      "Whether you just purchased a brand-new vehicle or you're looking to preserve one you've owned for years, protecting your paint is one of the best ways to maintain its appearance.",
     whyThisBrand: [
       {
-        title: "True Self-Healing Technology",
-        body: "STEK DynoShield uses a proprietary topcoat that heals light scratches and swirl marks when exposed to heat (sun or warm water). In Dallas's sunny climate, this happens naturally, keeping the film looking new without intervention.",
+        title: "Self-Healing Technology",
+        body: "One of our favorite features of STEK is its self-healing topcoat. Light surface scratches and swirl marks can disappear when the film is exposed to heat, such as sunlight or warm water. This helps your vehicle maintain a clean, glossy appearance over time. Deep scratches and damage that penetrate the film won't self-heal.",
       },
       {
-        title: "Industry-Leading Optical Clarity",
-        body: "STEK films are engineered with exceptional optical clarity — the film is virtually invisible on most paint colors. There's no orange peel texture, no yellowing over time, and no haze that would detract from your vehicle's finish.",
+        title: "Hydrophobic Protection",
+        body: "STEK DYNOshield has hydrophobic properties, meaning water beads up and rolls off the surface more easily. This also helps reduce how strongly dirt, road grime, and other contaminants stick to the film, making regular maintenance much easier.",
       },
       {
-        title: "Hydrophobic Surface Technology",
-        body: "STEK's surface repels water, road grime, bug splatter, and bird droppings with extraordinary effectiveness. Vehicles with STEK PPF are dramatically easier to clean and maintain their protected appearance longer.",
+        title: "Virtually Invisible Finish",
+        body: "One of the biggest concerns customers have is whether they'll be able to see the film. Our goal is to make the protection as discreet as possible. STEK DYNOshield offers excellent optical clarity and helps preserve the original gloss of your paint.",
       },
       {
         title: "10-Year Manufacturer Warranty",
-        body: "STEK backs their films with a 10-year manufacturer warranty against yellowing, cracking, bubbling, and delamination when installed by an authorized dealer. This is one of the strongest PPF warranties in the industry.",
+        body: "STEK DYNOshield comes with a 10-year limited manufacturer warranty covering qualifying defects such as yellowing, cracking, bubbling, and delamination.",
+      },
+      {
+        title: "Craftsmanship Makes the Difference",
+        body: "This is where we believe Tint Tek Plus stands apart. We take the time to properly wash, decontaminate, and prepare the vehicle before installation. Whenever the panel allows, we tuck and wrap edges for a cleaner, more seamless finish. We also pay close attention to corners, curves, and difficult areas where poor installations can become noticeable.",
+      },
+      {
+        title: "Complimentary Two-Week Quality Check",
+        body: "We encourage our PPF customers to return approximately two weeks after installation for a complimentary inspection. This allows us to check edges, review how the film has settled, and address any installation-related concerns.",
       },
     ],
     products: [
       {
-        name: "STEK DynoShield",
-        description: "The flagship gloss PPF. Self-healing, hydrophobic, 8 mil thick for maximum impact protection. Maintains your vehicle's factory gloss finish with an invisible shield.",
-        bestFor: "All painted surfaces, gloss paint colors",
+        name: "STEK DYNOshield",
+        description:
+          "Our primary gloss paint protection film. 8-mil construction, self-healing technology, hydrophobic surface, and a 10-year limited warranty.",
+        bestFor: "Gloss paint, front clip protection, and full-body coverage",
       },
       {
-        name: "STEK DynoMatte",
-        description: "Premium matte-finish PPF for factory or wrapped matte surfaces. Self-healing with the same impact protection as DynoShield. Preserves the matte aesthetic without dulling.",
-        bestFor: "Matte paint, wrapped vehicles, special finishes",
+        name: "STEK DYNOmatte",
+        description:
+          "A satin-finish paint protection film that can help preserve matte paint or transform a glossy vehicle into a satin appearance while providing physical paint protection.",
+        bestFor: "Matte vehicles, satin conversions, and custom projects",
       },
       {
-        name: "STEK DynoClear",
-        description: "Ultra-clear PPF designed for maximum optical transparency. Popular for headlight covers, trim pieces, and areas where even glossy PPF might be noticeable.",
-        bestFor: "Headlights, mirrors, chrome trim, accent pieces",
-      },
-      {
-        name: "STEK Light Protection Film",
-        description: "Specialized protection film designed for headlight and taillight lenses. Self-healing with excellent UV resistance to prevent lens yellowing.",
-        bestFor: "Headlights, taillights, fog lights",
+        name: "STEK Headlight Protection Film",
+        description:
+          "Specialized film for protecting headlight and taillight lenses against road debris, surface wear, and environmental exposure.",
+        bestFor: "Headlights, taillights, and select exterior lighting",
       },
     ],
     faqs: [
       {
-        question: "Is Tint Tek Plus an authorized STEK installer in Dallas?",
+        question: "What is paint protection film?",
         answer:
-          "Yes — Tint Tek Plus is an authorized STEK installation facility in the Dallas-Fort Worth metroplex. Our installers are trained specifically on STEK's installation protocols to ensure proper adhesion, edge wrapping, and warranty compliance.",
+          "Paint protection film, also known as PPF or clear bra, is a transparent protective layer installed over your vehicle's painted surfaces. It acts as a sacrificial barrier to help protect the paint underneath from rock chips, scratches, and everyday road debris.",
       },
       {
-        question: "What's the difference between STEK DynoShield and DynoMatte?",
+        question: "What's included in your front clip package?",
         answer:
-          "DynoShield has a gloss finish and is designed for vehicles with gloss paint. DynoMatte has a matte/satin finish designed to protect factory matte paint or give a matte appearance to gloss paint. Both have the same self-healing and protective properties.",
+          "Our standard front clip package includes the front bumper, full hood, full fenders, side mirrors, headlights, door cups, and door edges. Additional areas can be added depending on your driving habits and protection goals.",
       },
       {
-        question: "How much does STEK PPF cost in Dallas?",
+        question: "How much does STEK PPF cost?",
         answer:
-          "STEK PPF pricing depends on coverage area and vehicle size. A full front-end package (bumper, hood, fenders, mirrors, headlights) typically ranges from $800–$1,500. Full-body PPF runs significantly higher. Call (972) 362-8468 for an exact quote.",
+          "Our standard full front clip package starts around $1,750 for many vehicles. Full-body packages typically start around $5,450 for sedans and $6,000 for larger SUVs and trucks. Pricing depends on vehicle size, complexity, film selection, and coverage.",
       },
       {
-        question: "Does STEK PPF really self-heal?",
+        question: "Can STEK PPF really heal itself?",
         answer:
-          "Yes — light surface scratches in the STEK topcoat will visibly heal when warmed. In Dallas's sunny climate, parking in the sun for 20–30 minutes often heals light swirl marks from car washing. Deep scratches through the film will not self-heal.",
+          "Yes! Light surface scratches within the film's self-healing topcoat can disappear when exposed to heat. However, deep cuts or damage that penetrates the film will not heal.",
       },
       {
-        question: "How long does STEK PPF last?",
+        question: "How long does PPF installation take?",
         answer:
-          "STEK DynoShield carries a 10-year manufacturer warranty. With proper care and maintenance, many installations last beyond the warranty period without significant degradation.",
+          "A full front clip typically takes approximately three business days, while full-body installations generally take around five business days. We allow the time necessary for preparation, installation, and quality control.",
+      },
+      {
+        question: "Will PPF damage my paint when removed?",
+        answer:
+          "On properly cured, original factory paint, professional removal is generally safe. However, repainted or previously repaired panels can carry additional risks, including paint or clear coat lifting. We inspect and discuss those concerns before installation.",
+      },
+      {
+        question: "Can I add ceramic coating over STEK PPF?",
+        answer:
+          "Absolutely. STEK already offers hydrophobic properties, but adding a compatible ceramic coating can provide additional slickness, gloss, and easier maintenance.",
+      },
+      {
+        question: "Do you offer a warranty?",
+        answer:
+          "Yes. STEK DYNOshield is backed by a 10-year limited manufacturer warranty, and we also offer a complimentary two-week installation quality check.",
       },
     ],
+    cta: {
+      headline: "Protect Your Paint Before the First Rock Chip",
+      body: "Request your custom STEK PPF quote. We'll look at your vehicle, talk through how you drive, and recommend the coverage that makes sense, from a full front clip to full-body protection.",
+    },
   },
 
   gtechniq: {
@@ -182,155 +231,195 @@ export const brands = {
     type: "Ceramic Coating",
     metaTitle: "Gtechniq Ceramic Coating Dallas, TX | Tint Tek Plus",
     metaDescription:
-      "Accredited Gtechniq installer in Dallas–Fort Worth. Crystal Serum Ultra and EXO ceramic coatings with up to a 9-year warranty. Paint correction available.",
+      "Gtechniq certified installer in Garland, TX. 2-year EXO and 5-year Crystal Serum Light + EXO ceramic coating packages, with paint correction available.",
     keywords:
-      "gtechniq ceramic coating dallas tx, gtechniq crystal serum dallas, gtechniq accredited installer dallas, gtechniq coating dfw, gtechniq vs cquartz dallas, gtechniq c5 dallas",
-    h1: "Gtechniq Ceramic Coating in Dallas, TX",
+      "gtechniq ceramic coating dallas tx, gtechniq crystal serum light dallas, gtechniq exo dallas, gtechniq certified installer garland, ceramic coating dfw, gtechniq g1 clearvision, gtechniq c5 wheel armour",
+    h1: "Professional Gtechniq Ceramic Coating in Dallas–Fort Worth",
     heroSubtitle:
-      "Tint Tek Plus is an accredited Gtechniq installer in DFW, applying the most advanced ceramic coating chemistry available — backed by a 9-year warranty.",
-    intro:
-      "Gtechniq is recognized globally as one of the most advanced coating manufacturers in the automotive industry. Their Crystal Serum products are the benchmark against which other professional coatings are measured. Unlike entry-level coatings that claim ceramic protection but deliver thin, short-lived results, Gtechniq Crystal Serum Ultra creates a genuine chemical bond with your paint that provides years of protection, depth, and gloss.",
+      "Keeping your vehicle clean in Texas can feel like a never-ending job. Between the intense summer heat, pollen, road grime, bird droppings, and water spots, your paint is constantly exposed to the elements.",
     whyThisBrand: [
       {
-        title: "Dual-Layer Hardness Technology",
-        body: "Gtechniq Crystal Serum Ultra uses a unique dual-layer approach: a softer, flexible inner layer bonds to the paint and absorbs impact stress, while a harder outer layer (9H on the pencil hardness scale) resists scratches and chemical contamination.",
+        title: "Professional-Grade Protection",
+        body: "Gtechniq is known for developing advanced surface protection products. We choose their coatings because they offer a combination of chemical resistance, gloss enhancement, and hydrophobic performance that our customers can appreciate in everyday use.",
       },
       {
-        title: "EXO Topcoat for Maximum Gloss",
-        body: "When paired with EXO Ultra Durable Water Repellent topcoat, Gtechniq achieves extreme slickness and water beading that maintains peak performance longer than any single-layer coating system.",
+        title: "Makes Washing Your Vehicle Easier",
+        body: "One of the biggest benefits of ceramic coating is how much easier it becomes to maintain your vehicle. Dirt and contaminants have a harder time bonding to the slick surface, meaning regular maintenance washes are generally quicker and easier. It doesn't mean your vehicle will never get dirty, but it can make keeping it clean a much simpler process.",
       },
       {
-        title: "Accredited Installer Program",
-        body: "Gtechniq's accredited installer program requires training, certification, and adherence to strict application protocols. Only accredited installers can apply Crystal Serum Ultra and honor Gtechniq's extended warranties.",
+        title: "Incredible Gloss and Water Beading",
+        body: "Gtechniq coatings enhance the appearance of properly prepared paint while creating strong hydrophobic properties. When water hits the surface, it forms beads and rolls away more easily, helping the vehicle stay cleaner between washes.",
       },
       {
-        title: "9-Year Warranty Coverage",
-        body: "When applied by an accredited installer, Gtechniq Crystal Serum Ultra carries a 9-year warranty against coating failure. This is one of the longest manufacturer warranties available for any ceramic coating.",
+        title: "Multiple Protection Options",
+        body: "Not every customer needs the same coating. Some customers want a cost-effective way to protect their daily driver for a couple of years. Others want longer-lasting protection for a vehicle they plan to keep. We offer multiple packages and explain the differences so you can choose what's right for your situation.",
+      },
+      {
+        title: "Preparation Is Everything",
+        body: "This is one of the most important parts of our ceramic coating process. We inspect the paint, remove contaminants, and perform paint correction when needed before applying the coating. A ceramic coating doesn't hide scratches or fix damaged paint. Proper preparation is what allows us to deliver the best possible finish.",
       },
     ],
     products: [
       {
-        name: "Crystal Serum Ultra",
-        description: "Gtechniq's flagship professional coating. Dual-layer chemistry with 9H hardness. Applied exclusively by accredited installers. Provides 9 years of protection with proper maintenance.",
-        bestFor: "High-value vehicles, long-term protection, show cars",
+        name: "Gtechniq EXO — 2-Year Package",
+        description:
+          "A professional hydrophobic coating designed to improve gloss, water repellency, and ease of maintenance.",
+        bestFor: "Daily drivers and customers wanting excellent value",
       },
       {
-        name: "EXO Ultra Durable Water Repellent",
-        description: "Applied over Crystal Serum as a topcoat. Provides extreme hydrophobic properties, gloss enhancement, and slickness. Refreshed periodically to maintain peak performance.",
-        bestFor: "Maximum gloss and hydrophobic performance",
+        name: "Gtechniq Crystal Serum Light + EXO — 5-Year Package",
+        description:
+          "Our longer-term coating option combining Crystal Serum Light's durable protection with EXO's hydrophobic performance.",
+        bestFor: "New vehicles, luxury vehicles, and long-term ownership",
       },
       {
-        name: "C5 Water Repellent Glass Coat",
-        description: "A hydrophobic coating specifically for glass surfaces. Applied to windshields and windows to cause water to bead and roll off at speed, improving visibility in rain.",
-        bestFor: "Windshields, all vehicle glass",
+        name: "Gtechniq G1 ClearVision Smart Glass",
+        description:
+          "A dedicated glass coating designed to repel water and improve visibility during rainy driving conditions.",
+        bestFor: "Windshields and exterior vehicle glass",
       },
       {
-        name: "Gtechniq Smart Surface Science (Panel Wipe)",
-        description: "Professional surface preparation product used before coating application. Removes silicone, wax, and residue to ensure the coating bonds at the molecular level.",
-        bestFor: "Pre-coating prep (applied at our shop)",
+        name: "Gtechniq C5 Wheel Armour",
+        description:
+          "A coating specifically engineered for wheels, helping reduce brake dust buildup and making wheel maintenance easier.",
+        bestFor: "Factory wheels, aftermarket wheels, and performance vehicles",
       },
     ],
     faqs: [
       {
-        question: "Is Tint Tek Plus a Gtechniq accredited installer in Dallas?",
+        question: "What's the difference between a 2-year and 5-year ceramic coating?",
         answer:
-          "Yes — Tint Tek Plus holds Gtechniq accredited installer status, which is required to apply Crystal Serum Ultra and honor extended Gtechniq warranties. Not every detailing shop qualifies for this accreditation.",
+          "Our 2-year EXO package focuses on excellent gloss, water repellency, and easier maintenance. Our 5-year Crystal Serum Light + EXO package provides a more durable foundation for customers looking for longer-term protection.",
       },
       {
-        question: "How much does Gtechniq ceramic coating cost in Dallas?",
+        question: "How much does ceramic coating cost?",
         answer:
-          "Gtechniq Crystal Serum Ultra application ranges from $800–$1,800 depending on vehicle size and whether paint correction is performed first. Paint correction is always recommended before coating. Call (972) 362-8468 for your specific quote.",
+          "Our 2-year Gtechniq EXO package starts at $525, while our 5-year Crystal Serum Light + EXO package starts at $995. Final pricing depends on vehicle size, paint condition, and the level of preparation required.",
       },
       {
-        question: "How long does Gtechniq Crystal Serum Ultra last?",
+        question: "Does ceramic coating prevent scratches and rock chips?",
         answer:
-          "Crystal Serum Ultra carries a 9-year warranty when applied by an accredited installer. With proper maintenance washes and periodic EXO topcoat refreshment, the coating can protect your paint for the full duration.",
+          "Ceramic coatings can provide some resistance to light surface marring, but they don't prevent rock chips or deep scratches. If physical impact protection is your main priority, we recommend STEK paint protection film.",
       },
       {
-        question: "Should I get paint correction before Gtechniq ceramic coating?",
+        question: "Do I need paint correction before ceramic coating?",
         answer:
-          "Highly recommended. Ceramic coating seals in the current state of your paint — including swirl marks, water spots, and light scratches. Paint correction first ensures you're protecting a perfect surface and getting the maximum depth of gloss.",
+          "Not every vehicle requires extensive paint correction, but we always recommend inspecting the paint first. Even brand-new vehicles can have light swirl marks or imperfections from transportation, dealership preparation, or previous washing.",
       },
       {
-        question: "Does Gtechniq coating replace waxing?",
+        question: "Can ceramic coating be applied over PPF?",
         answer:
-          "Yes — once Gtechniq Crystal Serum Ultra is applied, traditional waxing is neither necessary nor recommended. The coating provides chemical resistance, UV protection, and hydrophobic properties far superior to any wax.",
+          "Yes! We can apply compatible Gtechniq ceramic coatings over STEK PPF. This combination offers the physical impact protection of film with the additional surface benefits of ceramic coating.",
+      },
+      {
+        question: "How soon can I wash my vehicle after coating?",
+        answer:
+          "We recommend waiting at least five days before washing your vehicle, following the specific curing instructions provided at pickup.",
+      },
+      {
+        question: "Does ceramic coating mean I never have to wash my car?",
+        answer:
+          "No. Ceramic coating makes maintenance easier, but regular washing is still important. We recommend proper hand-washing techniques and avoiding harsh automatic car washes whenever possible.",
       },
     ],
+    cta: {
+      headline: "Keep Your Vehicle Looking Its Best",
+      body: "Explore our Gtechniq ceramic coating packages. We'll inspect your paint, explain the difference between our 2-year and 5-year options, and recommend the right level of preparation for your vehicle.",
+    },
   },
 
   exoshield: {
     slug: "exoshield",
     name: "ExoShield",
-    fullName: "ExoShield GT3 Windshield Protection Film",
+    fullName: "ExoShield Windshield Protection Film",
     type: "Windshield Protection Film",
     metaTitle: "ExoShield Windshield Film Dallas, TX | Tint Tek Plus",
     metaDescription:
-      "ExoShield GT3 windshield protection film in Dallas, TX. Optically clear, ADAS-safe film that helps prevent rock chips on DFW highways. Get a free quote.",
+      "ExoShield windshield protection film in Dallas–Fort Worth. A nearly invisible film that helps reduce rock chips and cracks on DFW highways. Free quote.",
     keywords:
-      "exoshield gt3 dallas tx, exoshield windshield film dallas, windshield protection film dallas, rock chip protection windshield dfw, exoshield installer dallas, clear windshield film texas",
-    h1: "ExoShield Windshield Film in Dallas, TX",
+      "exoshield windshield film dallas, exoshield gt3+ dallas, exoshield ultra dallas, windshield protection film dallas, rock chip protection windshield dfw, tesla windshield protection dallas",
+    h1: "Protect Your Windshield from Rock Chips with ExoShield",
     heroSubtitle:
-      "Tint Tek Plus installs ExoShield GT3 — the world's leading optically clear windshield protection film, engineered specifically for highway rock chip prevention.",
-    intro:
-      "Dallas-Fort Worth has some of the most chip-hazardous highways in the country. The I-635, US-75, I-30, and George Bush Tollway corridor are notorious for rock chip damage, especially behind commercial trucks. With modern windshields featuring built-in ADAS sensors, lane departure cameras, and rain sensors, a single replacement can cost $1,200–$2,500. ExoShield GT3 is engineered specifically to prevent that cost.",
+      "If you've driven on I-635, US-75, or the Dallas North Tollway, you know how frustrating rock chips can be.",
     whyThisBrand: [
       {
-        title: "Engineered Specifically for Glass — Not Repurposed PPF",
-        body: "Most 'windshield protection films' are simply automotive PPF repurposed for glass. ExoShield is engineered from the ground up for windshield application, with optical clarity specifications and adhesive chemistry designed specifically for laminated safety glass.",
+        title: "Designed Specifically for Windshields",
+        body: "ExoShield is engineered specifically for automotive glass, rather than being a traditional paint protection film applied to a windshield. Its construction is designed to help absorb impacts while maintaining the clarity needed for everyday driving.",
       },
       {
-        title: "Zero Optical Distortion at Highway Speeds",
-        body: "Windshield clarity is a safety issue. ExoShield GT3 is certified to maintain perfect optical transparency with no distortion at any speed. Your viewing angle, night vision, and sensor accuracy are fully preserved.",
+        title: "Helps Reduce Rock Chips and Cracks",
+        body: "Windshield protection film acts as a sacrificial layer between road debris and your glass. While no film can guarantee that a windshield will never crack, ExoShield can help reduce damage from many common road impacts.",
       },
       {
-        title: "Proven Rock Chip Impact Resistance",
-        body: "ExoShield GT3 has been tested to prevent chip initiation from standard highway rock strike scenarios. The film absorbs impact energy and contains the fracture rather than allowing it to propagate through the glass.",
+        title: "Nearly Invisible Protection",
+        body: "One of the biggest concerns customers have is whether windshield protection film will affect visibility. ExoShield is designed to be optically clear, with minimal change to the appearance of the windshield when properly installed.",
       },
       {
-        title: "ADAS Sensor Compatible",
-        body: "ExoShield is verified compatible with forward-facing cameras, rain sensors, and radar systems embedded in modern windshields. The film does not interfere with any ADAS functionality.",
+        title: "Protection for Modern Vehicles",
+        body: "Modern windshields are more than just glass. Many vehicles rely on forward-facing cameras and other driver-assistance technology. ExoShield offers products designed for compatibility with modern vehicle systems, subject to vehicle-specific fitment and installation requirements.",
+      },
+      {
+        title: "A Smart Addition to Your Protection Package",
+        body: "For customers looking to protect their entire vehicle, we often recommend combining three services. STEK PPF protects painted surfaces, LLumar ceramic window tint helps reduce heat and UV exposure, and ExoShield helps protect the windshield from road debris. Together, these services offer a more complete approach to vehicle protection.",
       },
     ],
+    // TODO: confirm which ExoShield products Tint Tek Plus currently stocks
+    // before publishing these as available installation options.
     products: [
       {
-        name: "ExoShield GT3",
-        description: "The flagship windshield protection film. Optically clear, impact-resistant, ADAS compatible. The global standard for windshield chip prevention in the luxury and performance segment.",
-        bestFor: "All vehicles, especially high-tech windshields with embedded sensors",
+        name: "ExoShield GT3+",
+        description:
+          "An optically clear windshield protection film engineered for everyday driving, impact resistance, and long-term durability.",
+        bestFor: "Daily drivers, commuters, trucks, and SUVs",
       },
       {
         name: "ExoShield ULTRA",
-        description: "Enhanced version with increased thickness and extended warranty. Premium protection for exotic and ultra-luxury vehicles where windshield replacement costs are extreme.",
-        bestFor: "Exotic vehicles, aircraft owners, extreme highway users",
+        description:
+          "A thicker 8-mil windshield protection film designed for customers seeking additional impact resistance.",
+        bestFor: "Vehicles with compatible fitment and customers seeking heavier-duty protection",
       },
     ],
     faqs: [
       {
-        question: "Does ExoShield GT3 really prevent windshield rock chips?",
+        question: "Does ExoShield completely prevent windshield cracks?",
         answer:
-          "ExoShield GT3 significantly reduces the risk of chip initiation from typical highway rock strikes. It doesn't guarantee against all damage (a direct high-speed impact from a large rock could still cause damage), but it dramatically reduces the frequency and severity of typical chip events.",
+          "No windshield protection film can guarantee that glass will never crack. However, ExoShield is designed to help absorb impacts and reduce the risk of damage from common road debris.",
       },
       {
-        question: "How much does ExoShield windshield film cost in Dallas?",
+        question: "How much does ExoShield windshield protection cost?",
         answer:
-          "ExoShield GT3 installation typically ranges from $300–$500 depending on vehicle and windshield size. When you consider that replacing a modern windshield with ADAS calibration can cost $1,200–$2,500, the ROI pays for itself the first time a rock would have chipped your glass.",
+          "Pricing depends on the vehicle, windshield size, film selection, and installation requirements. Contact our team for a personalized quote.",
       },
       {
-        question: "Is ExoShield visible on the windshield?",
+        question: "Will I be able to see the film?",
         answer:
-          "No — ExoShield GT3 is optically clear with no visible tint, haze, or color shift. Most drivers and passengers cannot tell it's applied. It looks identical to an untreated windshield from both inside and outside the vehicle.",
+          "ExoShield is designed to be nearly invisible when installed correctly. As with any exterior windshield film, proper installation, maintenance, and condition of the film are important for preserving clear visibility.",
       },
       {
-        question: "How long does ExoShield windshield film last?",
+        question: "Does ExoShield work on Tesla vehicles?",
         answer:
-          "ExoShield GT3 comes with a 3-year warranty against crazing, hazing, and delamination. Many installations last 4–5 years in real-world conditions. After the warranty period, the film can be safely removed and replaced.",
+          "ExoShield offers protection options for modern vehicles, including select Tesla models. We review fitment and camera-related installation requirements before recommending a product.",
       },
       {
-        question: "Does ExoShield work on Tesla windshields?",
+        question: "How long does ExoShield last?",
         answer:
-          "Yes — ExoShield GT3 is fully compatible with all Tesla models and has been tested to not interfere with cameras, Autopilot, or any ADAS functionality. It's particularly popular with Tesla Cybertruck owners given the windshield replacement cost.",
+          "The usable lifespan depends on driving conditions, mileage, maintenance, and exposure to the elements. ExoShield GT3+ and ULTRA have three-year limited product warranties in eligible markets.",
+      },
+      {
+        question: "Can ExoShield be removed and replaced?",
+        answer:
+          "Yes. Windshield protection film is a replaceable protective layer. If it becomes worn, scratched, or damaged, it can be professionally removed and replaced.",
+      },
+      {
+        question: "Can I install windshield protection and ceramic tint together?",
+        answer:
+          "Absolutely. Exterior windshield protection and interior ceramic window tint serve different purposes. One helps protect against impacts, while the other helps reduce heat and UV exposure. We'll review the appropriate options for your vehicle.",
       },
     ],
+    cta: {
+      headline: "Help Protect Your Windshield Before the Next Rock Chip",
+      body: "Request your ExoShield quote. We'll review your vehicle's windshield, cameras, and fitment requirements, then recommend the right protection for how you drive.",
+    },
   },
 };
 

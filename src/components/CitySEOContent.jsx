@@ -39,7 +39,8 @@ function renderWithLinks(text) {
 }
 
 // Also used by brand pages: pass highlightsTitle instead of a city.
-export default function CitySEOContent({ city, content, highlightsTitle }) {
+// Optional `image` ({ src, alt, caption }) shows a photo above the highlights.
+export default function CitySEOContent({ city, content, highlightsTitle, image }) {
   if (!content) return null;
 
   return (
@@ -99,6 +100,49 @@ export default function CitySEOContent({ city, content, highlightsTitle }) {
         {/* Service highlights */}
         <Grid item xs={12} md={5}>
           <Box sx={{ display: "grid", gap: 2.5 }}>
+            {image && (
+              <Box
+                component="figure"
+                sx={{
+                  position: "relative",
+                  m: 0,
+                  aspectRatio: "3 / 2",
+                  borderRadius: 4,
+                  overflow: "hidden",
+                  border: "1px solid rgba(77,184,240,0.25)",
+                  boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
+                  backgroundColor: "#111",
+                }}
+              >
+                <Box
+                  component="img"
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  sx={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                />
+                {image.caption && (
+                  <Box
+                    component="figcaption"
+                    sx={{
+                      position: "absolute",
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      px: 2,
+                      py: 1.5,
+                      color: "#fff",
+                      fontWeight: 600,
+                      fontSize: "0.9rem",
+                      background: "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.8) 100%)",
+                    }}
+                  >
+                    {image.caption}
+                  </Box>
+                )}
+              </Box>
+            )}
             <Typography
               component="h3"
               sx={{ color: "#fff", fontWeight: 700, fontSize: "1.15rem" }}

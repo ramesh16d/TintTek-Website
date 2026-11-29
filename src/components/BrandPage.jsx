@@ -10,6 +10,8 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
 import GradeOutlinedIcon from "@mui/icons-material/GradeOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
+import HandymanOutlinedIcon from "@mui/icons-material/HandymanOutlined";
+import EventAvailableOutlinedIcon from "@mui/icons-material/EventAvailableOutlined";
 import SEO from "./SEO";
 import BrandHero from "./landing-pages/BrandHero";
 import Testimonials from "./landing-pages/Testimonials";
@@ -24,7 +26,7 @@ import CallToAction from "./SubCTA";
 import QuickLinks from "./SubQuickLinks";
 import Footer from "./key-components/Footer";
 import { brands } from "../data/brandData";
-import { brandSeoContent } from "../data/brandSeoContent";
+import { brandSeoContent, whyTrustTintTek } from "../data/brandSeoContent";
 import { cityList } from "../data/cityData";
 
 const SITE = "https://tinttekplus.com";
@@ -33,6 +35,8 @@ const BENEFIT_ICONS = [
   AutoAwesomeOutlinedIcon,
   GradeOutlinedIcon,
   ShieldOutlinedIcon,
+  HandymanOutlinedIcon,
+  EventAvailableOutlinedIcon,
 ];
 
 const FloatingElement = styled(motion.div)(() => ({
@@ -233,9 +237,9 @@ export default function BrandPage() {
 
           {/* Why this brand */}
           <BenefitsSection
-            eyebrow={`WHY WE CHOOSE ${brand.name.toUpperCase()}`}
-            title={`${brand.name} ${brand.type}, Done Right`}
-            subtitle={`We've tested and compared the leading brands in the industry. Here's why ${brand.name} earned a place in our Garland shop.`}
+            eyebrow={`${brand.name} ${brand.type}`.toUpperCase()}
+            title={`Why We Choose ${brand.name}`}
+            subtitle={`Here's why ${brand.name} earned a place in our Garland shop, and what you can expect when we install it on your vehicle.`}
             onQuoteClick={handleScrollTop}
             items={brand.whyThisBrand.map((item, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
@@ -337,24 +341,23 @@ export default function BrandPage() {
             </Grid>
           </Box>
 
-          {/* Installation CTA */}
+          {/* Why trust Tint Tek Plus (shared across all brand pages) */}
           <InstallationCTA
-            eyebrow={`AUTHORIZED ${brand.name.toUpperCase()} INSTALLER · GARLAND, TX`}
-            title={`Professional ${brand.name} Installation`}
-            intro={brand.intro}
+            eyebrow={extra.seo.eyebrow.toUpperCase()}
+            title={whyTrustTintTek.title}
+            intro={whyTrustTintTek.paragraphs}
             image={extra.image}
             imageAlt={extra.imageAlt}
             onQuoteClick={handleScrollTop}
+            bulletsLabel="Visit Tint Tek Plus"
             bullets={[
+              { title: whyTrustTintTek.business.name, body: whyTrustTintTek.business.address },
               {
-                title: `Trained on ${brand.name} installation standards`,
-                body: "Our technicians follow the manufacturer's process for fit, finish, and warranty compliance.",
+                title: whyTrustTintTek.business.phone,
+                href: whyTrustTintTek.business.phoneHref,
+                body: whyTrustTintTek.business.hours,
               },
-              {
-                title: "Dust-free, climate-controlled environment",
-                body: "Clean room prep reduces contamination for a flawless finish.",
-              },
-              extra.warranty,
+              { title: whyTrustTintTek.business.languages },
             ]}
           />
 
@@ -395,7 +398,7 @@ export default function BrandPage() {
 
           <Contact />
         </Container>
-        <CallToAction />
+        <CallToAction headline={brand.cta?.headline} body={brand.cta?.body} />
         <QuickLinks />
         <Footer />
       </Box>

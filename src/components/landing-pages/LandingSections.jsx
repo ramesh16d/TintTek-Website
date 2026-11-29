@@ -90,8 +90,10 @@ const CTAButton = styled(Button)(({ variant }) => ({
 const FALLBACK_IMG =
   "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjMTExMTExIi8+Cjx0ZXh0IHg9IjIwMCIgeT0iMTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTYiPkltYWdlPC90ZXh0Pgo8L3N2Zz4=";
 
-/** 4-column benefits row with icon, title and body per item. */
+/** Benefits row with icon, title and body per item. Four items sit in one
+ *  row; any other count wraps into rows of three. */
 export function BenefitsSection({ eyebrow, title, subtitle, items, onQuoteClick }) {
+  const cols = items.length === 4 ? 4 : 3;
   return (
     <Box sx={{ py: { xs: 4, md: 6 } }}>
       <motion.div
@@ -144,12 +146,12 @@ export function BenefitsSection({ eyebrow, title, subtitle, items, onQuoteClick 
         </Box>
 
         {/* 4 Columns */}
-        <Grid container spacing={0}>
+        <Grid container spacing={0} justifyContent="center">
           {items.map((item, idx) => (
             <Grid
               item
               xs={12}
-              md={3}
+              md={12 / cols}
               key={idx}
               sx={{
                 px: { xs: 2, md: 4 },
@@ -167,7 +169,7 @@ export function BenefitsSection({ eyebrow, title, subtitle, items, onQuoteClick 
                     "linear-gradient(180deg, rgba(77,184,240,0.0), rgba(77,184,240,0.9), rgba(77,184,240,0.0))",
                   display: {
                     xs: "none",
-                    md: idx === 0 ? "none" : "block",
+                    md: idx % cols === 0 ? "none" : "block",
                   },
                   borderRadius: "2px",
                 },
@@ -232,6 +234,7 @@ export function InstallationCTA({
   title,
   intro,
   bullets,
+  bulletsLabel = "Professional installation benefits",
   image,
   imageAlt,
   onQuoteClick,
@@ -340,23 +343,27 @@ export function InstallationCTA({
                 {title}
               </Typography>
 
-              <Typography
-                variant="h6"
-                sx={{
-                  color: "rgba(255,255,255,0.95)",
-                  lineHeight: { xs: 1.7, md: 1.8 },
-                  fontWeight: 400,
-                  mb: { xs: 2.25, md: 3 },
-                  maxWidth: { xs: "100%", sm: 680, md: 900 },
-                  fontSize: { xs: "1rem", md: "1.125rem" },
-                }}
-              >
-                {intro}
-              </Typography>
+              {(Array.isArray(intro) ? intro : [intro]).map((p, i, all) => (
+                <Typography
+                  key={i}
+                  variant="h6"
+                  component="p"
+                  sx={{
+                    color: "rgba(255,255,255,0.95)",
+                    lineHeight: { xs: 1.7, md: 1.8 },
+                    fontWeight: 400,
+                    mb: i === all.length - 1 ? { xs: 2.25, md: 3 } : { xs: 1.5, md: 2 },
+                    maxWidth: { xs: "100%", sm: 680, md: 900 },
+                    fontSize: { xs: "1rem", md: "1.125rem" },
+                  }}
+                >
+                  {p}
+                </Typography>
+              ))}
 
               {/* Bullets */}
               <FeatureList
-                aria-label="Professional installation benefits"
+                aria-label={bulletsLabel}
                 style={{ gap: 8 }}
               >
                 {bullets.map((f, i) => (
@@ -375,14 +382,26 @@ export function InstallationCTA({
                         variant="subtitle1"
                         sx={{ fontSize: { xs: "0.975rem", md: "1rem" } }}
                       >
-                        {f.title}
+                        {f.href ? (
+                          <Box
+                            component="a"
+                            href={f.href}
+                            sx={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                          >
+                            {f.title}
+                          </Box>
+                        ) : (
+                          f.title
+                        )}
                       </FeatureTitle>
-                      <FeatureBody
-                        variant="body2"
-                        sx={{ fontSize: { xs: "0.9rem", md: "0.95rem" } }}
-                      >
-                        {f.body}
-                      </FeatureBody>
+                      {f.body && (
+                        <FeatureBody
+                          variant="body2"
+                          sx={{ fontSize: { xs: "0.9rem", md: "0.95rem" } }}
+                        >
+                          {f.body}
+                        </FeatureBody>
+                      )}
                     </Box>
                   </FeatureItem>
                 ))}

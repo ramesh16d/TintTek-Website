@@ -13,7 +13,8 @@ import { motion } from "framer-motion";
 import CloseIcon from "@mui/icons-material/Close";
 
 // `transparent` drops the blue fill so the page background shows through
-const CallToAction = ({ transparent = false } = {}) => {
+// `headline` / `body` override the serviceId-based copy (used by brand pages)
+const CallToAction = ({ transparent = false, headline, body } = {}) => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const { serviceId } = useParams(); // 👈 Get serviceId
@@ -131,7 +132,7 @@ const CallToAction = ({ transparent = false } = {}) => {
               textTransform: "uppercase",
             }}
           >
-            {headlineText}
+            {headline || headlineText}
           </Typography>
 
           <Typography
@@ -146,7 +147,7 @@ const CallToAction = ({ transparent = false } = {}) => {
               opacity: 0.9,
             }}
           >
-            {paragraphText}
+            {body || paragraphText}
           </Typography>
 
           <Button

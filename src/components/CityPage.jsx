@@ -22,6 +22,7 @@ import CityFAQ from "./CityFAQ";
 import { cities } from "../data/cityData";
 import CitySEOContent from "./CitySEOContent";
 import { citySeoContent } from "../data/citySeoContent";
+import { CityVideoReel, CityPhotoGallery, getCityPhotos } from "./CityMedia";
 
 /** —— SITE SETTINGS —— */
 const SITE = "https://tinttekplus.com";
@@ -79,6 +80,9 @@ export default function CityPage() {
       </Box>
     );
   }
+
+  // Per-city photo rotation so each location page shows a different set.
+  const photos = getCityPhotos(city.slug, city.name);
 
   // —— SEO: Helmet + JSON-LD —— //
   const canonical = `${SITE}/locations/${city.slug}`;
@@ -227,8 +231,14 @@ export default function CityPage() {
 
           {/* City-specific SEO copy directly under the hero */}
           <Box sx={{ pt: { xs: 2, md: 4 } }}>
-            <CitySEOContent city={city} content={citySeoContent[city.slug]} />
+            <CitySEOContent
+              city={city}
+              content={citySeoContent[city.slug]}
+              image={photos.feature}
+            />
           </Box>
+
+          <CityVideoReel cityName={city.name} />
 
           <Testimonials />
           <VideoCTA />
@@ -264,13 +274,15 @@ export default function CityPage() {
             ]}
           />
 
+          <CityPhotoGallery cityName={city.name} photos={photos.gallery} />
+
           {/* CTA Section */}
           <InstallationCTA
             eyebrow={`SERVING ${city.name.toUpperCase()}, TX`}
             title={`Professional Installation for ${city.name} Drivers`}
             intro={city.intro}
-            image="/gallery/Tint Tek-85.webp"
-            imageAlt={`Technician performing professional window tint installation near ${city.name}, TX`}
+            image={photos.install.src}
+            imageAlt={photos.install.alt}
             onQuoteClick={handleScrollTop}
             bullets={[
               {
