@@ -2938,4 +2938,364 @@ export const blogPosts = [
       },
     ],
   },
+  {
+    id: 11,
+    slug: "tesla-model-3-window-tint-richardson-tx",
+    title: "Tesla Model 3 Window Tint in Richardson, TX: Film Choices, Glass Roof & Texas Tint Law",
+    // Search/social title (≤60 chars); the on-page headline stays `title`
+    metaTitle: "Tesla Model 3 Window Tint in Richardson, TX",
+    summary:
+      "Own a Tesla Model 3 in Richardson? Here's how to pick the right ceramic film, whether to tint the glass roof, what Texas tint law allows, and why metallic tint is a hard no for any Tesla.",
+    image: "/tesla/Tint Tek-166.webp",
+    date: "November 23, 2026",
+    dateIso: "2026-11-23",
+    readTime: "7 min read",
+    category: "Tesla Window Tinting",
+    categories: ["Automotive Tinting", "Tesla Window Tinting"],
+    featured: false,
+    keywords:
+      "tesla model 3 window tint Richardson TX, tesla tint Richardson, model 3 ceramic tint, tesla model 3 glass roof tint, tesla window tinting Dallas, LLumar IRX tesla, tesla tint near me Richardson, is 20% tint legal in Texas",
+    toc: [
+      { id: "why-model-3-runs-hot", title: "Why the Model 3 Runs Hot" },
+      { id: "non-metallic-ceramic", title: "Why Tesla Tint Must Be Non-Metallic" },
+      { id: "film-choices", title: "LLumar CTX vs. IRX vs. AIR 80" },
+      { id: "glass-roof", title: "Should You Tint the Glass Roof?" },
+      { id: "texas-tint-law", title: "Texas Tint Law for Model 3 Owners" },
+      { id: "the-install", title: "What a Model 3 Install Looks Like" },
+      { id: "why-tint-tek", title: "Why Choose Tint Tek Plus" },
+    ],
+    relatedIds: [1, 2],
+    content: (
+      <>
+        <Typography className="blog-paragraph">
+          Drive through Richardson’s Telecom Corridor or past CityLine on a
+          weekday and you’ll lose count of the Teslas — and the Model 3 is
+          easily the most common of them. It’s efficient, quick, and packed with
+          technology. It also has one of the largest glass footprints of any
+          sedan on the road, which means that on a 102°F August afternoon on
+          US-75, an untinted Model 3 turns into a greenhouse. If you’re
+          weighing{" "}
+          <SvcLink to="/services/tesla-window-tinting">
+            Tesla window tinting
+          </SvcLink>{" "}
+          for your Model 3, here’s what Richardson owners should know before
+          booking.
+        </Typography>
+
+        <Typography variant="h5" id="why-model-3-runs-hot" className="blog-section-title">
+          Why the Model 3 Runs Hot in Richardson Summers
+        </Typography>
+        <Typography className="blog-paragraph">
+          Most sedans have a steel roof that soaks up some sun and keeps the
+          rest out. The Model 3 replaces most of that roof with glass, then
+          adds a large, steeply raked rear window and frameless side glass.
+          Count it up and you have glass on nearly every surface the sun can
+          reach — front, sides, overhead, and behind.
+        </Typography>
+        <Typography className="blog-paragraph">
+          Factory Tesla glass does a reasonable job with UV, but it isn’t
+          designed to stop <strong>infrared heat</strong> — the part of
+          sunlight you actually feel on your skin and on the seats. In North
+          Texas, where summer highs regularly sit near or above 100°F, that
+          infrared load is what makes the cabin feel like an oven after an
+          hour parked at the office or outside a UT Dallas lecture hall.
+        </Typography>
+        <Typography className="blog-paragraph">
+          There’s an EV-specific cost too. Every degree the climate system has
+          to pull out of the cabin is energy that comes from the same battery
+          that moves the car. Cabin Overheat Protection, pre-cooling from the
+          app, and long stretches of max A/C all draw power. Reducing the heat
+          that gets in to begin with means the HVAC works less, the cabin cools
+          faster, and less of your charge goes toward fighting the sun.
+        </Typography>
+
+        <Typography variant="h5" id="non-metallic-ceramic" className="blog-section-title">
+          Why Tesla Tint Must Be Non-Metallic Ceramic
+        </Typography>
+        <Typography className="blog-paragraph">
+          This is the single most important point in this article: a Tesla
+          should only ever be tinted with a <strong>non-metallic</strong> film.
+          Older metalized and hybrid films reject heat by embedding metal
+          particles in the film — and those particles can interfere with radio
+          signals.
+        </Typography>
+        <Typography className="blog-paragraph">
+          On a Model 3, that matters more than on almost any other car. Your
+          phone acts as your key over Bluetooth. The car relies on LTE for
+          navigation, streaming, and over-the-air updates. GPS feeds Autopilot
+          and navigation, and your TxTag on the windshield needs a clear signal
+          on the President George Bush Turnpike and the Dallas North Tollway.
+          Metallic film can degrade any of those.
+        </Typography>
+        <Box className="benefit-list">
+          <Box className="benefit-item">
+            <Box className="benefit-icon">✓</Box>
+            <Typography>Phone-as-key and key card work normally</Typography>
+          </Box>
+          <Box className="benefit-item">
+            <Box className="benefit-icon">✓</Box>
+            <Typography>No interference with GPS, LTE, or over-the-air updates</Typography>
+          </Box>
+          <Box className="benefit-item">
+            <Box className="benefit-icon">✓</Box>
+            <Typography>TxTag and toll transponders read reliably</Typography>
+          </Box>
+          <Box className="benefit-item">
+            <Box className="benefit-icon">✓</Box>
+            <Typography>Autopilot camera zones left clear and untouched</Typography>
+          </Box>
+        </Box>
+        <Typography className="blog-paragraph">
+          Every film we install on a Tesla is a{" "}
+          <SvcLink to="/brands/llumar">LLumar</SvcLink> nano-ceramic film. The
+          ceramic particles reject infrared heat without conducting signal, so
+          you get better heat rejection than a metallic film with none of the
+          connectivity trade-offs. Richardson has a lot of engineers and tech
+          professionals who notice when something stops working right — this
+          is the reason our Tesla clients never have to.
+        </Typography>
+
+        <Typography variant="h5" id="film-choices" className="blog-section-title">
+          Choosing Film: LLumar CTX vs. IRX vs. AIR 80
+        </Typography>
+        <Typography className="blog-paragraph">
+          Most Model 3 owners end up choosing between three LLumar films,
+          often using more than one on the same car:
+        </Typography>
+        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
+          <li>
+            <strong>LLumar CTX nano-ceramic</strong> — our best all-around film
+            for daily drivers. Strong heat rejection, a clean neutral look, and
+            available in shades that keep your front windows Texas-legal.
+          </li>
+          <li>
+            <strong>LLumar IRX nano-ceramic</strong> — the high-performance
+            option, rejecting up to 88% of infrared heat. This is what we
+            recommend for the glass roof and rear glass, where the most heat
+            enters the cabin.
+          </li>
+          <li>
+            <strong>LLumar AIR 80</strong> — a nearly clear film. It’s ideal
+            when you want heat and UV rejection without changing the look of
+            the glass, and it works well as a light visor strip.
+          </li>
+        </Box>
+        <Typography className="blog-paragraph">
+          Our most popular Model 3 setup in Richardson is{" "}
+          <strong>35% on the front doors, 20% on the rear doors and rear glass,
+          and IRX on the roof</strong>. It keeps the car legal, gives the back
+          seat real privacy, and puts the strongest film where the sun hits
+          hardest. If you want to compare the exact shades and current package
+          pricing side by side, the{" "}
+          <SvcLink to="/tesla/model-3">Tesla Model 3 tint page</SvcLink> lays
+          out each option.
+        </Typography>
+
+        <ServiceCallout
+          title="Tesla Model 3 Window Tinting"
+          description="Non-metallic LLumar ceramic film cut for the Model 3’s glass roof, frameless doors, and rear window — installed at our Garland shop, 10 miles from Richardson."
+          linkTo="/tesla/model-3"
+          linkText="See Model 3 Tint Options"
+        />
+
+        <Typography variant="h5" id="glass-roof" className="blog-section-title">
+          Should You Tint the Model 3 Glass Roof?
+        </Typography>
+        <Typography className="blog-paragraph">
+          If you only tint one surface on a Model 3, a strong case can be made
+          for the roof. It faces the sun directly for most of the day, it sits
+          right above your head, and it’s the panel owners complain about most
+          in summer. Tesla’s factory roof glass has a coating that helps, but
+          sitting under it at 3 p.m. in July, you can still feel the heat
+          radiating down.
+        </Typography>
+        <Typography className="blog-paragraph">
+          A layer of IRX on the inside of the roof glass cuts that radiant heat
+          dramatically. It also takes away the glare from overhead sun, which
+          many drivers don’t realize is bothering them until it’s gone. The
+          roof isn’t regulated by Texas tint law the way side windows are, so
+          you can choose the shade based purely on comfort and looks. Some
+          owners prefer a darker roof for shade; others go lighter to keep the
+          open, airy feel that sold them on the car.
+        </Typography>
+        <Typography className="blog-paragraph">
+          Many owners also ask about the “sunshade” alternatives sold online.
+          Those mesh shades block light, but they also block the view, need to
+          be stored, and do nothing for the rear glass and side windows. Film
+          is permanent, invisible from the cabin at a glance, and protects the
+          whole car.
+        </Typography>
+
+        <Typography variant="h5" id="texas-tint-law" className="blog-section-title">
+          Texas Tint Law for Model 3 Owners
+        </Typography>
+        <Typography className="blog-paragraph">
+          Richardson follows statewide Texas rules, and they’re
+          straightforward once you know them:
+        </Typography>
+        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
+          <li>
+            <strong>Front side windows:</strong> must let in at least 25% of
+            visible light (25% VLT). 35% is the most common choice; 20% on the
+            front doors is not legal.
+          </li>
+          <li>
+            <strong>Rear side windows and rear glass:</strong> any darkness is
+            allowed.
+          </li>
+          <li>
+            <strong>Windshield:</strong> non-reflective tint only on the top 5
+            inches, above the AS-1 line.
+          </li>
+          <li>
+            <strong>Reflectivity:</strong> film can’t be more than 25%
+            reflective — another reason to avoid mirrored metallic films.
+          </li>
+        </Box>
+        <Typography className="blog-paragraph">
+          Texas also allows a medical exemption for darker front windows with a
+          signed statement from a physician or optometrist. Keep in mind that
+          inspectors can meter your front glass, and failing that check means
+          removing the film. We measure the combined VLT of the film and the
+          factory glass on every install so you pass inspection the first time.
+          For the full breakdown, see our{" "}
+          <SvcLink to="/texas-window-tint-laws">
+            Texas window tint laws guide
+          </SvcLink>
+          .
+        </Typography>
+        <Typography className="blog-paragraph">
+          What about the main part of the windshield? Tint isn’t allowed there,
+          but the Model 3’s windshield is still worth protecting. Its
+          forward-facing camera cluster makes replacement more involved than on
+          an older car. Clear{" "}
+          <SvcLink to="/services/windshield-protection-film">
+            ExoShield windshield protection film
+          </SvcLink>{" "}
+          is fully legal and helps prevent the rock chips that US-75
+          construction traffic is known for.
+        </Typography>
+
+        <Typography variant="h5" id="the-install" className="blog-section-title">
+          What a Model 3 Install Looks Like
+        </Typography>
+        <Typography className="blog-paragraph">
+          The Model 3 is not a car to send to the cheapest shop on the map. A
+          few details separate a clean Tesla install from a bad one:
+        </Typography>
+        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
+          <li>
+            <strong>Frameless doors.</strong> With no window frame, the top edge
+            of every side window is exposed. The film has to be filed to a
+            clean edge that won’t peel when the glass drops each time the door
+            opens.
+          </li>
+          <li>
+            <strong>One-piece rear glass.</strong> The Model 3’s rear window is
+            large and curved. We heat-shrink the film to the curve so it goes
+            on as one seamless piece — no visible seams or strips.
+          </li>
+          <li>
+            <strong>Camera and sensor zones.</strong> The film is trimmed
+            around camera areas so Autopilot and the rear camera see exactly
+            what they did from the factory.
+          </li>
+          <li>
+            <strong>Computer-cut patterns.</strong> Film is precision cut for
+            your exact model year and trim, including the refreshed Highland
+            Model 3.
+          </li>
+        </Box>
+        <Typography className="blog-paragraph">
+          A full Model 3 tint, including the roof, typically takes 2.5–3.5
+          hours. Many Richardson clients drop off in the morning, work remotely
+          or grab lunch nearby, and drive home the same afternoon. Plan to keep
+          the windows up for a few days while the film cures — a little haze
+          or a few small water pockets during that time is normal and clears
+          on its own, faster in warm weather.
+        </Typography>
+
+        <Typography variant="h5" id="why-tint-tek" className="blog-section-title">
+          Why Richardson Tesla Owners Choose Tint Tek Plus
+        </Typography>
+        <Box component="ul" className="blog-paragraph" sx={{ pl: 4 }}>
+          <li>Hundreds of Tesla installs across Model 3, Model Y, S, X, and Cybertruck</li>
+          <li>
+            Exclusively non-metallic{" "}
+            <SvcLink to="/brands/llumar">LLumar</SvcLink> ceramic film — safe
+            for every Tesla system
+          </li>
+          <li>Every front window metered to stay Texas-legal and pass inspection</li>
+          <li>Nationwide, transferable lifetime warranty against bubbling, peeling, and fading</li>
+          <li>
+            Pairs easily with{" "}
+            <SvcLink to="/services/vehicle-paint-protection">
+              paint protection film
+            </SvcLink>{" "}
+            and{" "}
+            <SvcLink to="/services/ceramic-coating">ceramic coating</SvcLink>{" "}
+            for complete Tesla protection
+          </li>
+        </Box>
+        <Typography className="blog-paragraph">
+          Our shop is at 2518 W. Kingsley Rd in Garland, TX — about 10 miles
+          from central{" "}
+          <SvcLink to="/locations/richardson">Richardson</SvcLink> via US-75 or
+          Campbell Road. We also serve Plano, Murphy, Allen, Dallas, and the rest
+          of DFW. Call or text <strong>972-362-8468</strong> to book your Tesla
+          Model 3 tint appointment.
+        </Typography>
+      </>
+    ),
+    faqs: [
+      {
+        question: "Will window tint interfere with my Tesla Model 3's phone key or Autopilot?",
+        answerText:
+          "Not with non-metallic film. We install only LLumar nano-ceramic films on Teslas, which do not interfere with phone-as-key, GPS, LTE, toll tags, or Autopilot cameras. Camera zones are left clear during installation.",
+        answer: (
+          <Typography className="blog-paragraph" sx={{ mb: 0 }}>
+            Not with non-metallic film. We install only <strong>LLumar nano-ceramic</strong>{" "}
+            films on Teslas, which do not interfere with phone-as-key, GPS, LTE, toll tags,
+            or Autopilot cameras. Camera zones are left clear during installation.
+          </Typography>
+        ),
+      },
+      {
+        question: "What is the darkest legal tint for a Model 3 in Richardson, TX?",
+        answerText:
+          "Texas law requires at least 25% VLT on the front side windows. Rear side windows and the rear glass can be any shade. Most Model 3 owners choose 35% in front and 20% in the rear.",
+        answer: (
+          <Typography className="blog-paragraph" sx={{ mb: 0 }}>
+            Texas law requires at least <strong>25% VLT</strong> on the front side windows.
+            Rear side windows and the rear glass can be any shade. Most Model 3 owners choose
+            35% in front and 20% in the rear.
+          </Typography>
+        ),
+      },
+      {
+        question: "Is it worth tinting the Tesla Model 3 glass roof?",
+        answerText:
+          "Yes. The glass roof is where the most direct heat enters the cabin. LLumar IRX nano-ceramic film rejects up to 88% of infrared heat, making the cabin noticeably cooler and reducing overhead glare.",
+        answer: (
+          <Typography className="blog-paragraph" sx={{ mb: 0 }}>
+            Yes. The glass roof is where the most direct heat enters the cabin.{" "}
+            <strong>LLumar IRX</strong> rejects up to 88% of infrared heat, making the cabin
+            noticeably cooler and cutting overhead glare.
+          </Typography>
+        ),
+      },
+      {
+        question: "How long does it take to tint a Tesla Model 3?",
+        answerText:
+          "A full Model 3 tint including the glass roof typically takes 2.5 to 3.5 hours at our Garland shop, about 10 miles from Richardson. Most clients get their car back the same day.",
+        answer: (
+          <Typography className="blog-paragraph" sx={{ mb: 0 }}>
+            A full Model 3 tint including the glass roof typically takes{" "}
+            <strong>2.5 to 3.5 hours</strong> at our Garland shop, about 10 miles from
+            Richardson. Most clients get their car back the same day.
+          </Typography>
+        ),
+      },
+    ],
+  },
 ];

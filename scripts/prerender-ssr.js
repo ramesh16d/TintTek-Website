@@ -45,6 +45,7 @@ const ROUTES = [
   '/blog/ceramic-coating-frisco-tx',
   '/blog/paint-correction-plano-tx',
   '/blog/ceramic-coating-garland-tx',
+  '/blog/tesla-model-3-window-tint-richardson-tx',
   '/privacy-policy',
   // City landing pages
   '/locations/plano',

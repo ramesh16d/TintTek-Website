@@ -33,6 +33,7 @@ const ROUTES = [
   { path: '/blog/ceramic-coating-frisco-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-09-28' },
   { path: '/blog/paint-correction-plano-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-07-06' },
   { path: '/blog/ceramic-coating-garland-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-08-31' },
+  { path: '/blog/tesla-model-3-window-tint-richardson-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-11-23' },
   { path: '/privacy-policy', priority: '0.5', changefreq: 'yearly' },
   // City landing pages
   { path: '/locations/plano', priority: '0.9', changefreq: 'monthly' },
