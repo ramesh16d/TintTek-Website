@@ -426,24 +426,6 @@ export function CityPhotoGallery({ cityName, photos }) {
               <Typography
                 component="span"
                 sx={{
-                  display: "inline-block",
-                  color: "#fff",
-                  backgroundColor: "rgba(39,148,210,0.9)",
-                  fontSize: "0.7rem",
-                  fontWeight: 800,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  px: 1,
-                  py: 0.25,
-                  borderRadius: "6px",
-                  mb: 0.5,
-                }}
-              >
-                {p.tag}
-              </Typography>
-              <Typography
-                component="span"
-                sx={{
                   display: "block",
                   color: "#fff",
                   fontWeight: 600,

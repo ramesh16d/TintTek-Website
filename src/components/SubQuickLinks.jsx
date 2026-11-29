@@ -91,6 +91,12 @@ const quickLinksData = [
         ariaLabel: "Tint Tek Plus service photo gallery",
       },
       {
+        text: "Videos",
+        to: "/videos",
+        title: "Window tint, PPF and ceramic coating install videos — Tint Tek Plus",
+        ariaLabel: "Tint Tek Plus installation videos",
+      },
+      {
         text: "Blog & Insights",
         to: "/blogs",
         title: "Expert window tinting tips and automotive guides — Tint Tek Plus blog",
@@ -125,12 +131,6 @@ const quickLinksData = [
         to: "/simulators/residential-window-tinting",
         title: "Preview residential window film shades for your home",
         ariaLabel: "Residential window film simulator tool",
-      },
-      {
-        text: "Home",
-        to: "/",
-        title: "Tint Tek Plus — Window Tinting & Auto Services in Dallas TX",
-        ariaLabel: "Tint Tek Plus homepage",
       },
     ],
   },

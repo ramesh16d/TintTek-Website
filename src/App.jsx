@@ -56,6 +56,8 @@ const SubQuickLinks = lazy(() => import("./components/SubQuickLinks"));
 const CityPage = lazy(() => import("./components/CityPage"));
 const TeslaModelPage = lazy(() => import("./components/TeslaModelPage"));
 const BrandPage = lazy(() => import("./components/BrandPage"));
+const VideosPage = lazy(() => import("./components/VideosPage"));
+const VideoWatchPage = lazy(() => import("./components/VideoWatchPage"));
 const TintLaws = lazy(() => import("./components/TintLaws"));
 const ThankYou = lazy(() => import("./components/ThankYou"));
 
@@ -243,6 +245,10 @@ export function AppContent() {
 
           {/* Brand pages */}
           <Route path="/brands/:brand" element={<BrandPage />} />
+
+          {/* Video hub + one watch page per video (for Google video indexing) */}
+          <Route path="/videos" element={<VideosPage />} />
+          <Route path="/videos/:slug" element={<VideoWatchPage />} />
 
           {/* Texas Tint Laws */}
           <Route path="/texas-window-tint-laws" element={<TintLaws />} />

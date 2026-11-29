@@ -28,6 +28,35 @@ app.use((req, res, next) => {
   next();
 });
 
+// Legacy URL redirects, read from public/_redirects (copied to dist/ by Vite).
+// That file uses Netlify/Cloudflare Pages syntax, which Express ignores on its
+// own, so old URLs like /ceramic-coating-garland-tx were returning 404.
+// Only path-to-path 301/302 rules apply here: full-URL rules (www → non-www is
+// already handled upstream) and 200 rewrites (the SPA fallback) are skipped.
+// Matching ignores a trailing slash and keeps the query string.
+const legacyRedirects = new Map();
+try {
+  const redirectsFile = path.resolve(__dirname, "../../dist/_redirects");
+  for (const line of fs.readFileSync(redirectsFile, "utf8").split("\n")) {
+    const [from, to, rawStatus = "301"] = line.trim().split(/\s+/);
+    const status = parseInt(rawStatus, 10);
+    if (!from || from.startsWith("#") || !from.startsWith("/") || from.includes("*")) continue;
+    if (!to || (status !== 301 && status !== 302)) continue;
+    legacyRedirects.set(from.replace(/\/+$/, "") || "/", { to, status });
+  }
+  console.log(`✅ Loaded ${legacyRedirects.size} legacy redirects`);
+} catch (err) {
+  console.error("❌ Could not load _redirects:", err.message);
+}
+
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const rule = legacyRedirects.get(req.path.replace(/\/+$/, "") || "/");
+  if (!rule) return next();
+  const qs = req.originalUrl.includes("?") ? req.originalUrl.slice(req.originalUrl.indexOf("?")) : "";
+  res.redirect(rule.status, rule.to + qs);
+});
+
 // Cache-Control tiers for static assets
 app.use((req, res, next) => {
   const p = req.path;
@@ -49,7 +78,34 @@ app.use((req, res, next) => {
 
 // Serve prerendered static files from dist/
 const distDir = path.resolve(__dirname, "../../dist");
-app.use(express.static(distDir));
+
+// Serve each prerendered page at its canonical, slash-less URL. The prerender
+// writes dist/brands/stek/index.html; by default express.static answers
+// /brands/stek with a 301 to /brands/stek/, so every canonical tag and sitemap
+// URL pointed at a redirect. Here /brands/stek returns the page directly (200).
+// /brands/stek/ and /brands/stek/index.html still return 200 too; their
+// canonical tag points to /brands/stek and the client rewrites the address bar
+// (see src/utils/normalizePrerenderPath.js and scripts/seo-http-check.mjs).
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  const p = req.path;
+  if (p === "/" || p.endsWith("/") || path.extname(p)) return next();
+  let decoded;
+  try {
+    decoded = decodeURIComponent(p);
+  } catch {
+    return next();
+  }
+  const file = path.join(distDir, decoded, "index.html");
+  if (!file.startsWith(distDir + path.sep)) return next(); // no path traversal
+  fs.stat(file, (err, stat) => {
+    if (err || !stat.isFile()) return next();
+    res.sendFile(file);
+  });
+});
+
+// redirect: false — never add a trailing slash to folder URLs (see above).
+app.use(express.static(distDir, { redirect: false }));
 
 const PORT = process.env.PORT || 5001;
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });

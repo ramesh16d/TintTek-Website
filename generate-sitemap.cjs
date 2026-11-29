@@ -61,25 +61,70 @@ const ROUTES = [
   { path: '/brands/exoshield', priority: '0.8', changefreq: 'monthly' },
   // Texas tint laws
   { path: '/texas-window-tint-laws', priority: '0.9', changefreq: 'yearly' },
+  // Video hub (watch pages are appended from src/data/videoData.js below)
+  { path: '/videos', priority: '0.7', changefreq: 'monthly' },
 ];
 
 const TODAY = new Date().toISOString().split('T')[0];
 
-function generateSitemap() {
+const xmlEscape = (str) =>
+  String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
+// "PT1M9S" -> 69
+const isoToSeconds = (iso) => {
+  const m = /PT(?:(\d+)M)?(?:(\d+)S)?/.exec(iso) || [];
+  return Number(m[1] || 0) * 60 + Number(m[2] || 0);
+};
+
+// Video watch pages, each with a <video:video> entry so Google can find the
+// video directly (https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps).
+async function loadVideoRoutes() {
+  const { pathToFileURL } = require('url');
+  const dataFile = path.join(__dirname, 'src', 'data', 'videoData.js');
+  const { videos } = await import(pathToFileURL(dataFile).href);
+  return videos.map((v) => ({
+    path: `/videos/${v.slug}`,
+    priority: '0.6',
+    changefreq: 'yearly',
+    lastmod: v.uploadDate.split('T')[0],
+    video: v,
+  }));
+}
+
+function videoTag(v) {
+  return `
+    <video:video>
+      <video:thumbnail_loc>${BASE_URL}${encodeURI(v.poster)}</video:thumbnail_loc>
+      <video:title>${xmlEscape(v.title)}</video:title>
+      <video:description>${xmlEscape(v.metaDescription)}</video:description>
+      <video:content_loc>${BASE_URL}${encodeURI(v.file)}</video:content_loc>
+      <video:duration>${isoToSeconds(v.duration)}</video:duration>
+      <video:publication_date>${v.uploadDate}</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>`;
+}
+
+async function generateSitemap() {
   console.log('🚀 Generating sitemap.xml...');
 
-  const sitemapEntries = ROUTES.map(({ path, priority, changefreq, lastmod }) => {
+  const routes = [...ROUTES, ...(await loadVideoRoutes())];
+  const sitemapEntries = routes.map(({ path, priority, changefreq, lastmod, video }) => {
     const url = `${BASE_URL}${path === '/' ? '' : path}`;
     return `  <url>
     <loc>${url}</loc>
     <lastmod>${lastmod || TODAY}</lastmod>
     <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
+    <priority>${priority}</priority>${video ? videoTag(video) : ''}
   </url>`;
   }).join('\n');
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${sitemapEntries}
 </urlset>`;
 
@@ -97,9 +142,7 @@ ${sitemapEntries}
   }
 }
 
-try {
-  generateSitemap();
-} catch (error) {
+generateSitemap().catch((error) => {
   console.error('❌ Error generating sitemap:', error);
   process.exit(1);
-}
+});

@@ -3,7 +3,7 @@
 // Hero → SEO content → Testimonials → Videos → Why this brand → Products →
 // Installation CTA → FAQ → Other brands → Contact → CTA → Quick links → Footer.
 import { useParams, Link as RouterLink } from "react-router-dom";
-import { Box, Typography, Container, Grid } from "@mui/material";
+import { Box, Typography, Container } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { motion } from "framer-motion";
 import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
@@ -18,7 +18,8 @@ import Testimonials from "./landing-pages/Testimonials";
 import VideoCTA from "./landing-pages/VideoCTA";
 import VideoCTA2 from "./landing-pages/VideoCTA2";
 import { BenefitsSection, InstallationCTA } from "./landing-pages/LandingSections";
-import CitySEOContent from "./CitySEOContent";
+import PageIntro from "./PageIntro";
+import BrandProducts from "./BrandProducts";
 import CityFAQ from "./CityFAQ";
 import LinkGridPanel from "./LinkGridPanel";
 import Contact from "./SubContact";
@@ -223,13 +224,12 @@ export default function BrandPage() {
         <Container maxWidth="xl" sx={{ position: "relative", zIndex: 1 }}>
           <BrandHero brand={brand} extra={extra} />
 
-          {/* Brand-specific SEO copy directly under the hero */}
-          <Box sx={{ pt: { xs: 2, md: 4 } }}>
-            <CitySEOContent
-              content={extra.seo}
-              highlightsTitle={`Popular ${brand.name} services`}
-            />
-          </Box>
+          {/* Brand-specific SEO copy directly under the hero (same layout as city pages) */}
+          <PageIntro
+            content={extra.seo}
+            image={extra.introImage}
+            tilesTitle={`Popular ${brand.name} services.`}
+          />
 
           <Testimonials />
           <VideoCTA />
@@ -248,98 +248,7 @@ export default function BrandPage() {
           />
 
           {/* Products */}
-          <Box
-            component="section"
-            aria-labelledby="brand-products-heading"
-            sx={{ py: { xs: 6, md: 10 } }}
-          >
-            <Box sx={{ textAlign: "center", mb: { xs: 5, md: 7 } }}>
-              <Typography
-                variant="overline"
-                sx={{
-                  color: "#2794d2",
-                  fontSize: "0.9rem",
-                  fontWeight: 700,
-                  letterSpacing: "0.12em",
-                  mb: 2,
-                  display: "block",
-                }}
-              >
-                THE {brand.name.toUpperCase()} LINEUP
-              </Typography>
-              <Typography
-                id="brand-products-heading"
-                component="h2"
-                sx={{
-                  fontWeight: 800,
-                  fontSize: { xs: "2rem", md: "2.8rem" },
-                  lineHeight: 1.1,
-                  mb: 2,
-                }}
-              >
-                {brand.name} Products{" "}
-                <Box component="span" sx={{ color: "#4db8f0" }}>
-                  We Install
-                </Box>
-              </Typography>
-              <Typography
-                sx={{
-                  color: "rgba(255,255,255,0.72)",
-                  maxWidth: 760,
-                  mx: "auto",
-                  fontSize: { xs: "1rem", md: "1.1rem" },
-                  lineHeight: 1.7,
-                }}
-              >
-                During your consultation, we&apos;ll recommend the right{" "}
-                {brand.name} product for your vehicle, goals, and budget.
-              </Typography>
-            </Box>
-
-            <Grid container spacing={3} justifyContent="center">
-              {brand.products.map((product) => (
-                <Grid item xs={12} sm={6} md={4} key={product.name}>
-                  <Box
-                    sx={{
-                      height: "100%",
-                      p: { xs: 3, md: 3.5 },
-                      borderRadius: 4,
-                      border: "1px solid rgba(77,184,240,0.25)",
-                      background:
-                        "linear-gradient(135deg, rgba(39,148,210,0.10), rgba(255,255,255,0.02))",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 1.5,
-                      transition: "border-color 0.2s",
-                      "&:hover": { borderColor: "rgba(77,184,240,0.6)" },
-                    }}
-                  >
-                    <Typography
-                      component="h3"
-                      sx={{ color: "#fff", fontWeight: 700, fontSize: "1.1rem" }}
-                    >
-                      {product.name}
-                    </Typography>
-                    <Typography
-                      sx={{
-                        color: "rgba(255,255,255,0.75)",
-                        fontSize: "0.95rem",
-                        lineHeight: 1.7,
-                        flexGrow: 1,
-                      }}
-                    >
-                      {product.description}
-                    </Typography>
-                    <Typography
-                      sx={{ color: "#4db8f0", fontWeight: 600, fontSize: "0.85rem" }}
-                    >
-                      Best for: {product.bestFor}
-                    </Typography>
-                  </Box>
-                </Grid>
-              ))}
-            </Grid>
-          </Box>
+          <BrandProducts brandName={brand.name} products={brand.products} />
 
           {/* Why trust Tint Tek Plus (shared across all brand pages) */}
           <InstallationCTA

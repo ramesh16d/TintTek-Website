@@ -1,6 +1,6 @@
 // src/data/citySeoContent.js
 // Unique long-form SEO copy for each city landing page, rendered directly
-// under the hero by <CitySEOContent />. Keyed by the same slug as cityData.js.
+// under the hero by <PageIntro />. Keyed by the same slug as cityData.js.
 //
 // Inline links: write [anchor text](/internal/path) inside a paragraph and it
 // renders as a client-side link. Only use internal paths that exist in App.jsx.

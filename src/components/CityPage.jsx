@@ -20,7 +20,7 @@ import { brandSeoContent } from "../data/brandSeoContent";
 import { BenefitsSection, InstallationCTA } from "./landing-pages/LandingSections";
 import CityFAQ from "./CityFAQ";
 import { cities } from "../data/cityData";
-import CitySEOContent from "./CitySEOContent";
+import PageIntro from "./PageIntro";
 import { citySeoContent } from "../data/citySeoContent";
 import { CityVideoReel, CityPhotoGallery, getCityPhotos } from "./CityMedia";
 
@@ -227,16 +227,15 @@ export default function CityPage() {
             points={city.whyUs}
             pointsLabel={`Why ${city.name} drivers choose Tint Tek Plus`}
             trust={{ ...brandSeoContent.llumar.warranty, showBadge: true }}
+            learnMoreTarget="seo-content"
           />
 
           {/* City-specific SEO copy directly under the hero */}
-          <Box sx={{ pt: { xs: 2, md: 4 } }}>
-            <CitySEOContent
-              city={city}
-              content={citySeoContent[city.slug]}
-              image={photos.feature}
-            />
-          </Box>
+          <PageIntro
+            content={citySeoContent[city.slug]}
+            tilesTitle={`Popular in ${city.name}.`}
+            image={photos.feature}
+          />
 
           <CityVideoReel cityName={city.name} />
 

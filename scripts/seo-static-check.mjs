@@ -8,6 +8,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => fs.readFile(path.join(root, file), 'utf8');
 const prerender = await read('scripts/prerender-ssr.js');
 const routes = [...prerender.split('const ROUTES = [')[1].split('];')[0].matchAll(/'([^']+)'/g)].map(match => match[1]);
+// prerender-ssr.js appends one watch page per video from videoData.js.
+const { videos } = await import(new URL('../src/data/videoData.js', import.meta.url));
+routes.push(...videos.map(video => `/videos/${video.slug}`));
 const sitemap = await read('dist/sitemap.xml');
 const sitemapPaths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 const failures = [], warnings = [], results = [];

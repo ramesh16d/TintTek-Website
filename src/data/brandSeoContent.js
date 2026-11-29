@@ -3,7 +3,9 @@
 // core brand data in brandData.js. Keyed by the same slug.
 //
 // Inline links: write [anchor text](/internal/path) inside a paragraph and it
-// renders as a client-side link. Only use internal paths that exist in App.jsx.
+// renders as a client-side link (only use internal paths that exist in App.jsx).
+// Absolute URLs, e.g. [anchor](https://example.com), render as external links
+// that open in a new tab; use them for manufacturer and authoritative sources.
 
 // Shared "Why Trust Tint Tek Plus with Your Vehicle?" section shown on every
 // brand page.
@@ -34,6 +36,12 @@ export const brandSeoContent = {
     showBadge: true,
     image: "/gallery/Tint Tek-85.webp",
     imageAlt: "LLumar ceramic window film being installed at Tint Tek Plus in Garland, TX",
+    // Wide photo band in the intro section (PageIntro); `image` is used further down.
+    introImage: {
+      src: "/gallery/gallery10-output.webp",
+      alt: "Installers applying LLumar window tint to a Tesla at Tint Tek Plus in Garland, TX",
+      caption: "Tesla tint install in progress",
+    },
     warranty: {
       title: "Lifetime LLumar warranty",
       body: "Eligible LLumar automotive films carry a nationwide manufacturer's limited lifetime warranty against bubbling, peeling, and discoloration.",
@@ -56,11 +64,11 @@ export const brandSeoContent = {
       eyebrow: "FormulaOne Select Dealer · Garland, TX",
       heading: "Window Tint That Does More Than Look Good",
       paragraphs: [
-        "That's why we proudly use LLumar and FormulaOne window films, manufactured by Eastman, one of the most trusted names in the window film industry.",
+        "That's why we proudly use [LLumar](https://llumar.com/en/) and FormulaOne window films, manufactured by Eastman, one of the most trusted names in the window film industry.",
         "As a LLumar FormulaOne Select Dealer, we offer multiple film options depending on your vehicle, budget, and the level of heat rejection you're looking for. Whether you're driving a daily commuter, family SUV, [Tesla](/services/tesla-window-tinting), or exotic vehicle, we'll help you choose the right film.",
-        "One of the biggest things we explain to our customers is that the darkness of your tint doesn't determine how much heat it rejects. You can have a lighter ceramic film that performs better than a much darker traditional film.",
+        "One of the biggest things we explain to our customers is that the darkness of your tint doesn't determine how much heat it rejects. You can have a lighter ceramic film that performs better than a much darker traditional film. LLumar's [automotive window tint FAQ](https://llumar.com/en/resources/automotive-window-tint-frequently-asked-questions/) breaks down how visible light, heat, and UV performance differ, and the [International Window Film Association](https://iwfa.com/) is a good independent resource on window film in general.",
         "We also offer [residential](/services/residential-window-tinting) and [commercial](/services/commercial-window-tinting) window film solutions throughout DFW, helping homeowners and businesses reduce heat, glare, and UV exposure.",
-        "Every installation is completed at our Garland facility, where we focus on cleanliness, precision, and long-lasting results.",
+        "Every installation is completed at our Garland facility, where we focus on cleanliness, precision, and long-lasting results. Eligible films are backed by the [LLumar manufacturer warranty](https://llumar.com/en/warranty/), and every vehicle install follows the darkness limits in the [Texas Transportation Code, Chapter 547](https://statutes.capitol.texas.gov/Docs/TN/htm/TN.547.htm).",
       ],
       highlights: [
         {
@@ -92,10 +100,16 @@ export const brandSeoContent = {
   },
 
   stek: {
-    manufacturerUrl: "https://www.stek-usa.com",
+    manufacturerUrl: "https://www.stek-usa.com/",
     showBadge: false,
     image: "/ppf/ppf-service.webp",
     imageAlt: "STEK DYNOshield paint protection film installed on a vehicle at Tint Tek Plus in Garland, TX",
+    // Wide photo band in the intro section (PageIntro); `image` is used further down.
+    introImage: {
+      src: "/gallery/gallery8-output.webp",
+      alt: "Full-hood STEK paint protection film being installed at Tint Tek Plus in Garland, TX",
+      caption: "Full-hood paint protection film",
+    },
     warranty: {
       title: "10-year STEK warranty",
       body: "STEK DYNOshield carries a 10-year limited manufacturer warranty, plus a complimentary two-week installation quality check from us.",
@@ -120,8 +134,8 @@ export const brandSeoContent = {
       paragraphs: [
         "Here in Dallas–Fort Worth, our vehicles deal with constant highway construction, loose gravel, road debris, and everyday wear. Unfortunately, it only takes one rock hitting your front bumper or hood to leave a permanent chip in your paint.",
         "That's where [paint protection film](/services/vehicle-paint-protection) comes in.",
-        "At Tint Tek Plus, we proudly install STEK DYNOshield, an 8-mil-thick, virtually invisible paint protection film designed to help protect your vehicle against rock chips, light scratches, and environmental contamination.",
-        "What makes STEK special is its combination of self-healing technology, hydrophobic properties, and exceptional clarity.",
+        "At Tint Tek Plus, we proudly install [STEK DYNOshield](https://www.stek-usa.com/paint-protection-film/dynoshield/), an 8-mil-thick, virtually invisible paint protection film designed to help protect your vehicle against rock chips, light scratches, and environmental contamination.",
+        "What makes [STEK](https://www.stek-usa.com/) special is its combination of self-healing technology, hydrophobic properties, and exceptional clarity.",
         "Our goal isn't simply to install film. It's to make sure your vehicle leaves our shop looking as close to factory as possible, with protection that will last for years.",
         "We work on everything from everyday commuters and trucks to Teslas, Porsches, Corvettes, Lamborghinis, and other high-end vehicles.",
       ],
@@ -159,6 +173,12 @@ export const brandSeoContent = {
     showBadge: false,
     image: "/ceramic/Tint Tek-111.webp",
     imageAlt: "Gtechniq ceramic coating being applied to a vehicle at Tint Tek Plus in Garland, TX",
+    // Wide photo band in the intro section (PageIntro); `image` is used further down.
+    introImage: {
+      src: "/gallery/gallery6-output.webp",
+      alt: "Mercedes-Maybach in for paint protection and coating at Tint Tek Plus in Garland, TX",
+      caption: "Mercedes-Maybach in for protection",
+    },
     warranty: {
       title: "2-year & 5-year packages",
       body: "Gtechniq EXO from $525, or Crystal Serum Light + EXO from $995. Final pricing depends on vehicle size and paint condition.",
@@ -181,7 +201,7 @@ export const brandSeoContent = {
       eyebrow: "Gtechniq Certified Installer · Garland, TX",
       heading: "Protection That Makes Your Vehicle Easier to Maintain",
       paragraphs: [
-        "At Tint Tek Plus, we use Gtechniq professional [ceramic coatings](/services/ceramic-coating) to help protect your vehicle's finish while making it easier to maintain.",
+        "At Tint Tek Plus, we use [Gtechniq](https://gtechniq.com) professional [ceramic coatings](/services/ceramic-coating) to help protect your vehicle's finish while making it easier to maintain.",
         "Unlike traditional waxes and sealants that wear away relatively quickly, a professional ceramic coating chemically bonds to the surface, creating a durable layer of protection.",
         "The biggest benefits our customers notice are the enhanced gloss, water-beading properties, and how much easier their vehicles are to wash.",
         "But there's something we always explain: a ceramic coating is only as good as the preparation underneath it.",
@@ -224,10 +244,16 @@ export const brandSeoContent = {
   },
 
   exoshield: {
-    manufacturerUrl: "https://exoshield.com",
+    manufacturerUrl: "https://www.getexoshield.com/",
     showBadge: false,
     image: "/windshield/windshield-service.webp",
     imageAlt: "ExoShield windshield protection film installed on a vehicle at Tint Tek Plus in Garland, TX",
+    // Wide photo band in the intro section (PageIntro); `image` is used further down.
+    introImage: {
+      src: "/gallery/gallery9-output.webp",
+      alt: "Windshield protection film being fitted to a vehicle at Tint Tek Plus in Garland, TX",
+      caption: "Film fitted to a windshield",
+    },
     warranty: {
       title: "3-year limited warranty",
       body: "ExoShield GT3+ and ULTRA carry three-year limited product warranties in eligible markets.",
@@ -251,9 +277,9 @@ export const brandSeoContent = {
       heading: "A Small Chip Can Become an Expensive Replacement",
       paragraphs: [
         "One minute your windshield is perfectly fine, and the next, a small rock leaves a chip that can eventually turn into a crack.",
-        "For newer vehicles, windshield replacement can be especially expensive. Many modern vehicles have cameras and advanced driver-assistance systems that may require recalibration after the glass is replaced.",
+        "For newer vehicles, windshield replacement can be especially expensive. Many modern vehicles have cameras and [advanced driver-assistance systems](https://www.iihs.org/research-areas/advanced-driver-assistance) that may require recalibration after the glass is replaced.",
         "That's why we offer ExoShield [windshield protection film](/services/windshield-protection-film).",
-        "ExoShield is a nearly invisible protective film installed on the exterior of your windshield. It's designed to absorb and distribute the impact energy from everyday road debris, helping reduce the likelihood of rock chips and cracks.",
+        "[ExoShield](https://www.getexoshield.com/products/windshield-protection-film) is a nearly invisible protective film installed on the exterior of your windshield. It's designed to absorb and distribute the impact energy from everyday road debris, helping reduce the likelihood of rock chips and cracks. You can read more in ExoShield's [product facts](https://www.getexoshield.com/exoshield-facts) and [warranty details](https://www.getexoshield.com/warranty).",
         "We especially recommend windshield protection for customers who drive frequently on highways, own luxury or exotic vehicles, or simply want to help avoid expensive windshield replacements.",
         "At Tint Tek Plus, our goal is to help protect not only your vehicle's paint but also the glass you rely on every day.",
       ],

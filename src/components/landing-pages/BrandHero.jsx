@@ -16,6 +16,7 @@ export default function BrandHero({ brand, extra }) {
       points={extra.heroPoints}
       pointsLabel={`Why ${brand.name}`}
       trust={{ ...extra.warranty, showBadge: extra.showBadge }}
+      learnMoreTarget="seo-content"
     />
   );
 }

@@ -15,6 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { videos } from '../src/data/videoData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -73,6 +74,9 @@ const ROUTES = [
   '/brands/exoshield',
   // Texas tint laws
   '/texas-window-tint-laws',
+  // Video hub + watch pages
+  '/videos',
+  ...videos.map((v) => `/videos/${v.slug}`),
 ];
 
 async function prerender() {

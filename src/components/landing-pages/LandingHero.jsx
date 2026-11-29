@@ -20,14 +20,22 @@ const ACCENT = "#4db8f0";
 const EASE = "cubic-bezier(.25,.1,.25,1)";
 const QUOTE_URL = "https://app.tintwiz.com/web/ce/mm78aa3rvkulrmu65oesvsa63ywubpq3";
 
-const scrollToTestimonials = (e) => {
-  const el = document.getElementById("testimonials");
+const scrollToSection = (id) => (e) => {
+  const el = document.getElementById(id);
   if (!el) return;
   e.preventDefault();
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" });
 };
 
-export default function LandingHero({ eyebrow, headline, subtitle, points, pointsLabel, trust }) {
+export default function LandingHero({
+  eyebrow,
+  headline,
+  subtitle,
+  points,
+  pointsLabel,
+  trust,
+  learnMoreTarget = "testimonials",
+}) {
   return (
     // No inner Container: BrandPage already wraps the page in one, so the hero
     // lines up with the sections below it.
@@ -144,8 +152,8 @@ export default function LandingHero({ eyebrow, headline, subtitle, points, point
               </Box>
               <Box
                 component="a"
-                href="#testimonials"
-                onClick={scrollToTestimonials}
+                href={`#${learnMoreTarget}`}
+                onClick={scrollToSection(learnMoreTarget)}
                 sx={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -285,6 +293,8 @@ LandingHero.propTypes = {
   subtitle: PropTypes.string,
   points: PropTypes.arrayOf(PropTypes.shape({ title: PropTypes.string, body: PropTypes.string })).isRequired,
   pointsLabel: PropTypes.string,
+  // Element id the "Learn More" button scrolls to.
+  learnMoreTarget: PropTypes.string,
   trust: PropTypes.shape({
     title: PropTypes.string.isRequired,
     body: PropTypes.string.isRequired,
