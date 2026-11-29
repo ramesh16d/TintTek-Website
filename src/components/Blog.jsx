@@ -608,11 +608,20 @@ const Blog = () => {
                           sx={{
                             color: "rgba(255,255,255,0.7)",
                             mb: 2,
-                            flex: 1,
-                            overflow: "hidden",
-                            display: "-webkit-box",
-                            WebkitLineClamp: 3,
-                            WebkitBoxOrient: "vertical",
+                            lineHeight: 1.5,
+                            // ~3 lines visible; longer summaries scroll
+                            maxHeight: "4.5em",
+                            overflowY: "auto",
+                            overscrollBehavior: "contain",
+                            pr: 1,
+                            scrollbarWidth: "thin",
+                            scrollbarColor: "rgba(39,148,210,0.6) transparent",
+                            "&::-webkit-scrollbar": { width: "4px" },
+                            "&::-webkit-scrollbar-track": { background: "transparent" },
+                            "&::-webkit-scrollbar-thumb": {
+                              background: "rgba(39,148,210,0.6)",
+                              borderRadius: "4px",
+                            },
                           }}
                         >
                           {post.summary}
