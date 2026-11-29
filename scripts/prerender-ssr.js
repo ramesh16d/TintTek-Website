@@ -74,6 +74,12 @@ const ROUTES = [
   '/brands/exoshield',
   // Texas tint laws
   '/texas-window-tint-laws',
+  // Interactive tint / PPF viewers
+  '/simulators/vehicle-window-tinting',
+  '/simulators/tesla-window-tinting',
+  '/simulators/vehicle-paint-protection',
+  '/simulators/commercial-window-tinting',
+  '/simulators/residential-window-tinting',
   // Video hub + watch pages
   '/videos',
   ...videos.map((v) => `/videos/${v.slug}`),

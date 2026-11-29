@@ -303,7 +303,7 @@ export default function LocalVideoCTA({
     "Lifetime Warranty Options — Coverage you can trust, backed by manufacturer support.",
     "Fast, Clean Installation — Most jobs completed in under 3 hours with showroom-quality finish.",
   ],
-  primaryHref = "/quote",
+  primaryHref = "#contact",
   primaryText = "Get Free Quote",
   secondaryHref = "/gallery",
   secondaryText = "View on Instagram",
@@ -579,7 +579,7 @@ export default function LocalVideoCTA({
                   px: 0.5,
                 }}
               >
-                <CTAButton component="a" href={primaryHref} onClick={handleScrollTop} aria-label={primaryText}>
+                <CTAButton component="a" href={primaryHref} aria-label={primaryText}>
                   {primaryText}
                 </CTAButton>
                 <CTAButton

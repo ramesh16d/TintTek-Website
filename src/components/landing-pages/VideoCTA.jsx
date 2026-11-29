@@ -290,7 +290,7 @@ export default function VideoCTA({
     "Built to Last – Premium Llumar ceramic films, tested and proven by 3rd-party labs.",
     "Lifetime Peace of Mind – Warranty-backed protection against bubbling, fading, or peeling.",
   ],
-  primary = { label: "Get Free Quote", href: "/quote" },
+  primary = { label: "Get Free Quote", href: "#contact" },
   secondary = { label: "View Gallery", href: "/gallery" },
   autoplayOptions = { threshold: 0.3, playOnce: false },
 }) {
@@ -531,7 +531,6 @@ export default function VideoCTA({
                         variant="large"
                         component="a"
                         href={primary.href || "#"}
-                        onClick={handleScrollTop}
                         aria-label={primary.label}
                       >
                         {primary.label}

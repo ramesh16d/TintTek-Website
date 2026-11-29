@@ -147,7 +147,7 @@ const CallToAction = () => {
               fontSize: isMobile ? "1rem" : "1.1rem",
               width: isMobile ? "100%" : "auto",
             }}
-            href="/quote"
+            href="#contact"
           >
             Get a Free Quote
           </Button>

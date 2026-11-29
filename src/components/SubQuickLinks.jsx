@@ -179,6 +179,25 @@ const serviceAreas = [
   ariaLabel: `Window tinting in ${name}, Texas`,
 }));
 
+/* Guides & blog posts — a crawlable link to each from every page that shows
+   quick links, so Google doesn't have to find them through /blogs.
+   Add new posts at the top (kept here rather than imported from blogData.jsx,
+   which would pull ~170 KB of article content into this shared component). */
+const guides = [
+  ["/texas-window-tint-laws", "Texas Window Tint Laws"],
+  ["/blog/tesla-model-3-window-tint-richardson-tx", "Tesla Model 3 Tint in Richardson"],
+  ["/blog/ceramic-coating-frisco-tx", "Ceramic Coating in Frisco"],
+  ["/blog/ceramic-coating-garland-tx", "Ceramic Coating in Garland"],
+  ["/blog/headlight-tinting-protection-plano-tx", "Headlight Tinting in Plano"],
+  ["/blog/ceramic-coating-dallas-tx-gtechniq", "Gtechniq Ceramic Coating in Dallas"],
+  ["/blog/paint-correction-plano-tx", "Paint Correction in Plano"],
+  ["/blog/headlight-restoration-protection-film-garland-tx", "Headlight Restoration vs. Protection Film"],
+  ["/blog/paint-protection-film-dallas-texas", "Why PPF Is a Must in Dallas"],
+  ["/blog/residential-window-tinting-benefits-dfw", "Home Window Tinting Benefits in DFW"],
+  ["/blog/5-reasons-tint-car-windows-dallas-tx", "5 Reasons to Tint Your Car in Dallas"],
+  ["/blog/llumar-vs-xpel-window-tint-dallas", "LLumar vs. XPEL Window Tint"],
+].map(([to, name]) => ({ name, text: name, to, title: name, ariaLabel: name }));
+
 /* JSON-LD: SiteNavigationElement schema — tells Google these are nav links */
 const navJsonLd = {
   "@context": "https://schema.org",
@@ -214,6 +233,21 @@ const ServiceAreas = () => (
     links={serviceAreas}
     columns={{ xs: 2, sm: 3, md: 6 }}
     sx={{ mt: { xs: 4, md: 6 } }}
+  />
+);
+
+/* ------------------------ Guides & Articles ------------------------ */
+const Guides = () => (
+  <LinkGridPanel
+    eyebrow="Guides & Articles"
+    title="Know before you tint."
+    highlight="Straight answers from our installers."
+    headingId="guides-heading"
+    headingComponent="h3"
+    navLabel="Window tint and vehicle protection guides"
+    links={guides}
+    columns={{ xs: 1, sm: 2, md: 3 }}
+    sx={{ mt: { xs: 3, md: 4 } }}
   />
 );
 
@@ -448,6 +482,7 @@ const QuickLinks = () => {
           </Grid>
 
           <ServiceAreas />
+          <Guides />
         </Box>
       </Box>
     </>
