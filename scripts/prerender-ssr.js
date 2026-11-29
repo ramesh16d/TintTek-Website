@@ -44,6 +44,7 @@ const ROUTES = [
   '/blog/ceramic-coating-dallas-tx-gtechniq',
   '/blog/ceramic-coating-frisco-tx',
   '/blog/paint-correction-plano-tx',
+  '/blog/ceramic-coating-garland-tx',
   '/privacy-policy',
   // City landing pages
   '/locations/plano',
