@@ -28,7 +28,7 @@ const ROUTES = [
   { path: '/blog/residential-window-tinting-benefits-dfw', priority: '0.7', changefreq: 'yearly', lastmod: '2025-08-24' },
   { path: '/blog/paint-protection-film-dallas-texas', priority: '0.7', changefreq: 'yearly', lastmod: '2025-08-30' },
   { path: '/blog/headlight-restoration-protection-film-garland-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-06-28' },
-  { path: '/blog/headlight-tinting-protection-plano-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-06-29' },
+  { path: '/blog/headlight-tinting-protection-plano-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-07-18' },
   { path: '/blog/ceramic-coating-dallas-tx-gtechniq', priority: '0.7', changefreq: 'yearly', lastmod: '2026-07-13' },
   { path: '/blog/ceramic-coating-frisco-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-09-28' },
   { path: '/blog/paint-correction-plano-tx', priority: '0.7', changefreq: 'yearly', lastmod: '2026-07-06' },
