@@ -56,7 +56,7 @@ const benefitsData = {
         "Direct sunlight can cause your vehicle’s interior materials to fade, crack, or deteriorate over time. Window film acts as a barrier against this damage by filtering out the sun’s harmful rays, helping preserve the color, texture, and quality of your seats, dash, and interior trim for years to come.",
     },
     {
-      title: "Elevate Overall Appearannce",
+      title: "Elevate Overall Appearance",
       Icon: PaletteIcon,
       description:
         "Tinted windows provide a sleek, professional, and stylish finish to any vehicle. It enhances the exterior aesthetics, giving your car a refined and modern look while complementing the overall design. This subtle upgrade adds a touch of sophistication and boosts your car’s visual appeal.",

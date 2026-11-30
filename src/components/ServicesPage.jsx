@@ -63,8 +63,11 @@ const Fallback = null;
 const serviceDetails = {
   "vehicle-window-tinting": {
     title: "Vehicle Window Tinting",
+    // On-page H1 targets the higher-volume "car window tinting" phrasing;
+    // `title` stays "Vehicle Window Tinting" for nav, schema and breadcrumbs.
+    h1: "Car Window Tinting in Garland & Dallas",
     description:
-      "Enhance privacy, reduce glare, and protect your vehicle’s interior.",
+      "Professional vehicle window tinting that enhances privacy, reduces glare, and protects your interior.",
   },
   "tesla-window-tinting": {
     title: "Tesla Window Tinting",
@@ -111,7 +114,7 @@ const serviceDetails = {
 // Meta overrides
 const metaByService = {
   "vehicle-window-tinting": {
-    title: "Vehicle Window Tinting in Garland & Dallas, TX | Tint Tek Plus",
+    title: "Car & Vehicle Window Tinting in Garland & Dallas, TX | Tint Tek Plus",
     description:
       "Professional vehicle window tinting in Garland & Dallas, TX. Tint Tek Plus installs LLumar nano-ceramic films for superior heat rejection, UV protection, and privacy. Book today!",
     keywords: "vehicle window tinting garland, window tinting garland, window tint garland tx, car window tinting garland, auto tinting dallas, car window tint near me, ceramic window tint garland"
@@ -707,7 +710,7 @@ const ServicePage = () => {
               fontSize: { xs: "1.5rem", sm: "2rem", md: "3rem", lg: "3.5rem" },
             }}
           >
-            {service.title}
+            {service.h1 || service.title}
           </Typography>
           <Typography
             variant="body1"

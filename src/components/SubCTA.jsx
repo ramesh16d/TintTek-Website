@@ -124,7 +124,7 @@ const CallToAction = ({ transparent = false, headline, body } = {}) => {
         >
           <Typography
             variant={isMobile ? "h4" : "h2"}
-            component={motion.h3}
+            component={motion.p}
             variants={fadeSlideVariant}
             sx={{
               fontWeight: "bold",
