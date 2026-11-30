@@ -14,7 +14,7 @@ import HandymanOutlinedIcon from "@mui/icons-material/HandymanOutlined";
 import EventAvailableOutlinedIcon from "@mui/icons-material/EventAvailableOutlined";
 import SEO from "./SEO";
 import BrandHero from "./landing-pages/BrandHero";
-import Testimonials from "./landing-pages/Testimonials";
+import Testimonials from "./landing/Testimonials";
 import VideoCTA from "./landing-pages/VideoCTA";
 import VideoCTA2 from "./landing-pages/VideoCTA2";
 import { BenefitsSection, InstallationCTA } from "./landing-pages/LandingSections";

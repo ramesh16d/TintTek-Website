@@ -27,6 +27,7 @@ const SubQuickLinks = lazy(() => import("./SubQuickLinks"));
 const BlogCTA = lazy(() => import("./BlogCTA"));
 const Footer = lazy(() => import("./key-components/Footer"));
 const TeslaTintPackages = lazy(() => import("./TeslaTintPackages"));
+const Testimonials = lazy(() => import("./landing/Testimonials"));
 
 const SITE = "https://tinttekplus.com";
 const GRADIENT = `radial-gradient(circle at top left, rgba(39,148,210,0.15), transparent 50%),
@@ -440,6 +441,13 @@ export default function TeslaModelPage() {
         <InViewMount>
           <Suspense fallback={null}>
             <TeslaTintPackages />
+          </Suspense>
+        </InViewMount>
+
+        {/* ── Live Google reviews (same section as the home page) ── */}
+        <InViewMount>
+          <Suspense fallback={null}>
+            <Testimonials />
           </Suspense>
         </InViewMount>
 

@@ -20,44 +20,53 @@ import "swiper/css/pagination";
 // Google Reviews URL and logo
 const GOOGLE_REVIEWS_URL = "https://maps.app.goo.gl/oUyTRQm7dfdzJmvy9";
 const GOOGLE_LOGO = "/google-logo.webp";
+const REVIEWS_ENDPOINT = "https://tinttek-website-server.onrender.com/api/google-reviews";
 
-
-
-const Testimonials = () => {
-  const isMobile = useMediaQuery("(max-width: 768px)");
-  const [reviews, setReviews] = useState([]);
-
-  useEffect(() => {
-    const fetchReviews = async () => {
-      try {
-        // const response = await axios.get("http://localhost:5001/api/google-reviews");
-        const response = await axios.get("https://tinttek-website-server.onrender.com/api/google-reviews");
-        const formattedReviews = response.data.map((review) => ({
+// This section renders on most pages, so fetch the reviews at most once per
+// browser session: client-side navigation between pages reuses the result.
+let reviewsPromise = null;
+const loadReviews = () => {
+  if (!reviewsPromise) {
+    reviewsPromise = axios
+      .get(REVIEWS_ENDPOINT, { timeout: 20000 })
+      .then((response) =>
+        (Array.isArray(response.data) ? response.data : []).map((review) => ({
           author_name: review.author_name,
           profile_photo_url: review.profile_photo_url,
           rating: review.rating,
           time: review.time, // Google returns unix timestamp
           text: review.text,
-        }));
-        // If we get reviews, use them. Otherwise fallback or keep empty.
-        // We'll just slice to take the top 5 most useful or recent if needed, 
-        // but Google API usually returns 5 most helpful.
-        if (formattedReviews.length > 0) {
-          setReviews(formattedReviews);
-        }
-      } catch (error) {
+        }))
+      )
+      .catch((error) => {
+        reviewsPromise = null; // allow a retry on the next page view
+        throw error;
+      });
+  }
+  return reviewsPromise;
+};
+
+const Testimonials = () => {
+  const isMobile = useMediaQuery("(max-width: 768px)");
+  const [reviews, setReviews] = useState([]);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadReviews()
+      .then((list) => {
+        if (cancelled) return;
+        if (list.length > 0) setReviews(list);
+        else setFailed(true);
+      })
+      .catch((error) => {
         console.error("Failed to fetch Google reviews:", error);
-        // Fallback to hardcoded reviews if API fails? 
-        // For now, let's just keep the state empty or maybe initialize with hardcoded?
-        // Let's initialize with hardcoded reviews as fallback implicitly if we don't set state.
-      }
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
     };
-
-    fetchReviews();
   }, []);
-
-
-
 
   // Parent container variant to stagger children animations
   const containerVariants = {
@@ -153,7 +162,7 @@ const Testimonials = () => {
                         <Box>
                           <Typography
                             variant="h6"
-                            component="h3"
+                            component="p"
                             sx={{ fontWeight: "bold", fontSize: "0.9rem", lineHeight: 1.2 }}
                           >
                             {review.author_name}
@@ -256,7 +265,7 @@ const Testimonials = () => {
                           <Box>
                             <Typography
                               variant="h6"
-                              component="h3"
+                              component="p"
                               sx={{ fontWeight: "bold", fontSize: "0.9rem" }}
                             >
                               {review.author_name}
@@ -337,9 +346,24 @@ const Testimonials = () => {
       )}
       {reviews.length === 0 && (
         <Container maxWidth="xl">
-          <Typography variant="body1" sx={{ color: "white" }}>
-            Loading reviews...
-          </Typography>
+          {failed ? (
+            <Typography variant="body1" sx={{ color: "white" }}>
+              See what our customers say{" "}
+              <a
+                href={GOOGLE_REVIEWS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#2794d2", fontWeight: 700 }}
+              >
+                in our Google reviews
+              </a>
+              .
+            </Typography>
+          ) : (
+            <Typography variant="body1" sx={{ color: "white" }}>
+              Loading reviews...
+            </Typography>
+          )}
         </Container>
       )}
     </Box>

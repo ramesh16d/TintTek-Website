@@ -47,6 +47,7 @@ const ImageCTA = lazy(() => import("./ImageCTA"));
 import PaintCorrectionServices from "./PaintCorrectionServices";
 import HeadlightPackages from "./HeadlightPackages";
 const BlogCTA = lazy(() => import("./BlogCTA"));
+const Testimonials = lazy(() => import("./landing/Testimonials"));
 const PPFVision = lazy(() => import("./PPF-Vision"));
 const ImageCarousel = lazy(() => import("./ImageCarousel"));
 const F1Banner = lazy(() => import("./f1-banner"));
@@ -852,6 +853,13 @@ const ServicePage = () => {
               <BenefitsGrid />
             )}
         </Suspense>
+
+        {/* Live Google reviews (same section as the home page) */}
+        <InViewMount rootMargin="400px">
+          <Suspense fallback={Fallback}>
+            <Testimonials />
+          </Suspense>
+        </InViewMount>
 
         <Suspense fallback={Fallback}>
           <BlogCTA />

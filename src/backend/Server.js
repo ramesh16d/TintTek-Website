@@ -430,7 +430,16 @@ preloadEmbeddings().then(() => {
 });
 
 // ✅ Google Reviews Endpoint
+// The reviews section is on most pages of the site, so cache the Places
+// response instead of calling (and paying for) Google on every page view.
+const REVIEWS_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+let reviewsCache = { data: null, fetchedAt: 0 };
+
 app.get("/api/google-reviews", async (req, res) => {
+  if (reviewsCache.data && Date.now() - reviewsCache.fetchedAt < REVIEWS_CACHE_TTL_MS) {
+    res.set("Cache-Control", "public, max-age=3600");
+    return res.json(reviewsCache.data);
+  }
   try {
     const { GOOGLE_PLACE_ID, GOOGLE_PLACES_API_KEY } = process.env;
 
@@ -458,9 +467,13 @@ app.get("/api/google-reviews", async (req, res) => {
       .sort((a, b) => b.time - a.time)
       .slice(0, 4);
 
+    reviewsCache = { data: reviews, fetchedAt: Date.now() };
+    res.set("Cache-Control", "public, max-age=3600");
     res.json(reviews);
   } catch (error) {
     console.error("❌ Error fetching Google reviews:", error);
+    // Serve the last good result rather than an empty section.
+    if (reviewsCache.data) return res.json(reviewsCache.data);
     res.status(500).json({ error: "Failed to fetch reviews" });
   }
 });

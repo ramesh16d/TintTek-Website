@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import QuickLinks from "./SubQuickLinks";
 import Footer from "./key-components/Footer";
 import CallToAction from "./SubCTA";
-import Testimonials from "./landing-pages/Testimonials";
+import Testimonials from "./landing/Testimonials";
 import Contact from "./SubContact";
 import SEO from "./SEO";
 import WbSunnyOutlinedIcon from "@mui/icons-material/WbSunnyOutlined";
