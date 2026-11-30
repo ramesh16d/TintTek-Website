@@ -43,6 +43,19 @@ const TeslaTintingSimulator = lazy(() => import("./TeslaTintingSimulator"));
 const QuickLinks = lazy(() => import("./SubQuickLinks"));
 import TeslaTintPackages from "./TeslaTintPackages";
 import BenefitsGrid from "./BenefitsGrid";
+import { CityVideoReel, CityPhotoGallery, getServicePhotos } from "./CityMedia";
+
+// Vehicle services get the city pages' video reel + install gallery.
+// Residential/commercial keep their own ImageCarousel (the media is all cars).
+const MEDIA_SERVICES = new Set([
+  "vehicle-window-tinting",
+  "tesla-window-tinting",
+  "vehicle-paint-protection",
+  "windshield-protection-film",
+  "ceramic-coating",
+  "vehicle-paint-correction",
+  "headlight-services",
+]);
 const ImageCTA = lazy(() => import("./ImageCTA"));
 import PaintCorrectionServices from "./PaintCorrectionServices";
 import HeadlightPackages from "./HeadlightPackages";
@@ -412,6 +425,7 @@ const ServicePage = () => {
   const { serviceId } = useParams();
   const location = useLocation();
   const service = serviceDetails[serviceId];
+  const showMedia = MEDIA_SERVICES.has(serviceId);
 
   const seoParagraphs = useMemo(() => {
     return parseParagraphs(serviceBodyContent[serviceId]);
@@ -779,6 +793,16 @@ const ServicePage = () => {
           )}
         </Suspense>
 
+        {showMedia && (
+          <Container maxWidth="xl">
+            <CityVideoReel
+              cityName="Dallas–Fort Worth"
+              title="More Ways to Protect Your Vehicle"
+              excludeTo={`/services/${serviceId}`}
+            />
+          </Container>
+        )}
+
 
 
         {/* Pricing (exclude certain services) */}
@@ -853,6 +877,16 @@ const ServicePage = () => {
               <BenefitsGrid />
             )}
         </Suspense>
+
+        {showMedia && (
+          <Container maxWidth="xl">
+            <CityPhotoGallery
+              cityName="Dallas–Fort Worth"
+              title={`Recent ${service.title} Work`}
+              photos={getServicePhotos(serviceId)}
+            />
+          </Container>
+        )}
 
         {/* Live Google reviews (same section as the home page) */}
         <InViewMount rootMargin="400px">

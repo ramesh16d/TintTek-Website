@@ -7,6 +7,10 @@
 //  - CityPhotoGallery: bento mosaic of recent installs from /public/gallery.
 //  - getCityPhotos(slug): rotates the photo pool per city so each location
 //    page shows a different set (and no photo repeats on the same page).
+//  - getServicePhotos(serviceId): same pool for the vehicle service pages,
+//    with photos of that service first.
+// The reel and gallery take optional title/subtitle overrides so the service
+// pages can reuse them without city wording.
 import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Link as RouterLink } from "react-router-dom";
@@ -89,6 +93,38 @@ export function getCityPhotos(slug, cityName) {
     feature: at(5),
     install: at(6),
   };
+}
+
+// Photo tags that best illustrate each vehicle service page, in priority order.
+const SERVICE_PHOTO_TAGS = {
+  "vehicle-window-tinting": ["Window Tint", "Trucks"],
+  "tesla-window-tinting": ["Tesla", "Window Tint"],
+  "vehicle-paint-protection": ["Paint Protection", "Luxury"],
+  "windshield-protection-film": ["Windshield", "Craftsmanship"],
+  "ceramic-coating": ["Luxury", "Paint Protection"],
+  "vehicle-paint-correction": ["Luxury", "Paint Protection"],
+  "headlight-services": ["Craftsmanship", "Luxury"],
+};
+
+/** Returns 5 gallery photos for a service page: matching tags first, then a
+ * stable rotation of the rest of the pool (SSR == client). */
+export function getServicePhotos(serviceId) {
+  const tags = SERVICE_PHOTO_TAGS[serviceId] || [];
+  const start = hashSlug(serviceId) % PHOTO_POOL.length;
+  const rotated = PHOTO_POOL.map((_, i) => PHOTO_POOL[(start + i) % PHOTO_POOL.length]);
+  const rank = (p) => {
+    const i = tags.indexOf(p.tag);
+    return i === -1 ? tags.length : i;
+  };
+  return rotated
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+    .slice(0, 5)
+    .map(({ p }) => ({
+      ...p,
+      src: photoSrc(p.file),
+      alt: `${p.caption} at Tint Tek Plus in Garland, TX`,
+    }));
 }
 
 /* ------------------------------ Shared bits ----------------------------- */
@@ -332,13 +368,14 @@ ReelTile.propTypes = {
   cityName: PropTypes.string.isRequired,
 };
 
-export function CityVideoReel({ cityName }) {
+export function CityVideoReel({ cityName, title, subtitle, excludeTo }) {
+  const items = excludeTo ? REEL.filter((item) => item.to !== excludeTo) : REEL;
   return (
     <Box component="section" aria-label="Our work on video" sx={{ py: { xs: 5, md: 8 } }}>
       <SectionHeader
         eyebrow="WATCH THE WORK"
-        title={`Beyond Tint: Full Protection for ${cityName} Vehicles`}
-        subtitle="Real installs filmed in our Garland shop."
+        title={title || `Beyond Tint: Full Protection for ${cityName} Vehicles`}
+        subtitle={subtitle || "Real installs filmed in our Garland shop."}
       />
       <Box
         sx={{
@@ -353,7 +390,7 @@ export function CityVideoReel({ cityName }) {
           "&::-webkit-scrollbar": { display: "none" },
         }}
       >
-        {REEL.map((item) => (
+        {items.map((item) => (
           <ReelTile key={item.name} item={item} cityName={cityName} />
         ))}
       </Box>
@@ -361,17 +398,23 @@ export function CityVideoReel({ cityName }) {
   );
 }
 
-CityVideoReel.propTypes = { cityName: PropTypes.string.isRequired };
+CityVideoReel.propTypes = {
+  cityName: PropTypes.string.isRequired,
+  title: PropTypes.string,
+  subtitle: PropTypes.string,
+  // Hide the tile that links to this path (e.g. the service page it sits on).
+  excludeTo: PropTypes.string,
+};
 
 /* ----------------------------- Photo gallery ---------------------------- */
 
-export function CityPhotoGallery({ cityName, photos }) {
+export function CityPhotoGallery({ cityName, photos, title, subtitle }) {
   return (
     <Box component="section" aria-label="Recent installs" sx={{ py: { xs: 5, md: 8 } }}>
       <SectionHeader
         eyebrow="RECENT INSTALLS"
-        title={`Work ${cityName} Drivers Trust`}
-        subtitle="A few recent vehicles out of our climate-controlled install bays."
+        title={title || `Work ${cityName} Drivers Trust`}
+        subtitle={subtitle || "A few recent vehicles out of our climate-controlled install bays."}
       />
       <Box
         sx={{
@@ -468,6 +511,8 @@ export function CityPhotoGallery({ cityName, photos }) {
 
 CityPhotoGallery.propTypes = {
   cityName: PropTypes.string.isRequired,
+  title: PropTypes.string,
+  subtitle: PropTypes.string,
   photos: PropTypes.arrayOf(
     PropTypes.shape({
       file: PropTypes.string.isRequired,
